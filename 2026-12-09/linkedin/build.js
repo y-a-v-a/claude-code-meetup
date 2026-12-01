@@ -28,7 +28,6 @@ const EVENT = {
   date: "Wed 9 Dec 2026",
   time: "19:00–21:30",
   program: "Talks · Panel · End-year drinks",
-  location: "Within the A10 ring road",
   hosts: "Hosted by Vincent Bruijn & Sohan Maheshwar",
   url: "luma.com/claude-x37l",
 };
@@ -113,8 +112,7 @@ const VARIANTS = [
     h: 1350,
     body:
       plate(34) +
-      text("Sans", EVENT.program, 42, 540, 1108, INK, { max: 900 }) +
-      text("Sans", EVENT.location, 34, 540, 1162, INK, { max: 900 }) +
+      text("Sans", EVENT.program, 42, 540, 1120, INK, { max: 900 }) +
       text("Sans", caps(`${EVENT.hosts} · ${EVENT.url}`), 24, 540, 1284, CREAM, {
         tracking: 1.5,
         max: 940,
@@ -131,12 +129,11 @@ const VARIANTS = [
       EMBLEM +
       text("Serif", EVENT.city, 246, 540, 734, INK, { max: 900 }) +
       `</g>` +
-      text("Sans", caps(EVENT.title), 58, 668, 182, CREAM, { anchor: "start", tracking: 1.2, max: 480 }) +
-      text("Sans", EVENT.date, 40, 668, 258, CREAM, { anchor: "start" }) +
-      text("Sans", EVENT.time, 40, 668, 308, CREAM, { anchor: "start" }) +
-      text("Sans", EVENT.program, 28, 668, 386, INK, { anchor: "start", max: 480 }) +
-      text("Sans", EVENT.location, 28, 668, 426, INK, { anchor: "start", max: 480 }) +
-      text("Sans", caps(EVENT.hosts), 17, 668, 498, CREAM, { anchor: "start", tracking: 1, max: 480 }),
+      text("Sans", caps(EVENT.title), 58, 668, 202, CREAM, { anchor: "start", tracking: 1.2, max: 480 }) +
+      text("Sans", EVENT.date, 40, 668, 278, CREAM, { anchor: "start" }) +
+      text("Sans", EVENT.time, 40, 668, 328, CREAM, { anchor: "start" }) +
+      text("Sans", EVENT.program, 28, 668, 406, INK, { anchor: "start", max: 480 }) +
+      text("Sans", caps(EVENT.hosts), 17, 668, 478, CREAM, { anchor: "start", tracking: 1, max: 480 }),
   },
 ];
 
