@@ -1,0 +1,2148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css"
+      id="theme"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/monokai.css"
+    />
+    <style>
+      @font-face {
+        font-family: "Anthropic Sans Display";
+        font-weight: 600;
+        src: url("../assets/AnthropicSansDisplay-Semibold-Static.otf") format("opentype");
+      }
+      @font-face {
+        font-family: "Anthropic Serif Display";
+        font-weight: 300;
+        src: url("../assets/AnthropicSerifDisplay-Light-Static.otf") format("opentype");
+      }
+
+      :root {
+        --color-claude-terracotta: #d97757;
+        --color-claude-ivory: #faf9f5;
+        --color-claude-cream: #e8e6dc;
+        --color-claude-warm-gray: #b0aea5;
+        --color-claude-coral: #e46962;
+        --color-bg: var(--color-claude-terracotta);
+        --color-text: rgb(14, 14, 14);
+        --color-text-white: rgb(255,255,255);
+        --font-main: "Anthropic Serif Display", Georgia, serif;
+        --font-anthropic-sans: "Anthropic Sans Display", Arial, Helvetica, sans-serif;
+        --font-anthropic-serif: "Anthropic Serif Display", Georgia, serif;
+        --r-heading-text-transform: none;
+        --radius: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html head + body.reveal-viewport {
+        background-color: var(--color-bg) !important;
+      }
+
+      .reveal {
+        font-family: var(--font-main);
+        color: var(--color-text);
+      }
+
+      .reveal .slides section {
+        background: transparent;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4 {
+        color: var(--color-text);
+        font-family: var(--font-main);
+        font-weight: 300;
+      }
+
+      .reveal .slides > section:not(.title-layout),
+      .reveal .slides > section:not(.title-layout) > section {
+        padding-left: 160px;
+        padding-right: 160px;
+      }
+
+      .reveal .slides > section.title-layout {
+        height: 100%;
+        padding: 0;
+        text-align: left;
+        color: var(--color-text);
+      }
+
+      .reveal .slides section.title-layout > * {
+        position: absolute;
+        margin: 0;
+      }
+
+      .title-layout .spark {
+        left: 4.93%;
+        top: 9.48%;
+        width: 6.64%;
+        aspect-ratio: 1;
+      }
+
+      .title-layout .globe {
+        left: 65.75%;
+        top: 28.34%;
+        width: 26.94%;
+        aspect-ratio: 1;
+      }
+
+      .title-layout .kicker {
+        left: 5.82%;
+        top: 40.41%;
+        width: 27.97%;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      .reveal .title-layout h1 {
+        left: 5.21%;
+        top: 49.97%;
+        width: 56.11%;
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 89px;
+        line-height: 1.15;
+        color: var(--color-text);
+      }
+
+      .title-layout .date-line {
+        left: 5.82%;
+        top: 85.85%;
+        width: 59.22%;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 25px;
+        line-height: 1.2;
+      }
+
+      .date-text {
+        font-size: 0.6em;
+        color: var(--color-text);
+        margin-top: 10px;
+      }
+
+      .reveal .slides section .fragment {
+        opacity: 0.3;
+      }
+
+      .reveal .slides section .fragment.visible {
+        opacity: 1;
+      }
+
+      .strategy-card {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 24px 10px;
+        margin: 10px;
+        border-radius: var(--radius);
+        backdrop-filter: blur(5px);
+        font-size: 0.8em;
+      }
+
+      .quote {
+        font-style: italic;
+        border-left: 3px solid var(--color-text);
+        padding-left: 20px;
+        margin: 20px 0;
+        background: rgba(20, 20, 19, 0.05);
+        border-radius: var(--radius);
+        padding: 15px 20px;
+        font-size: 0.8em;
+      }
+
+      .highlight {
+        color: var(--color-text);
+        font-weight: bold;
+      }
+
+      .claude {
+        color: var(--color-text);
+      }
+
+      .small {
+        font-size: 0.4em;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+      }
+
+      .link-footer {
+        font-size: 0.45em;
+        margin-top: 30px;
+        opacity: 0.8;
+      }
+
+      .link-footer a {
+        color: var(--color-text);
+      }
+
+      .two-col {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .two-col > * {
+        flex: 1;
+      }
+
+      .code-block {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: var(--radius);
+        padding: 15px 20px;
+        font-size: 0.65em;
+        text-align: left;
+        font-family: var(--font-main);
+      }
+
+      .reveal .controls .controls-arrow:after,
+      .reveal .controls .controls-arrow:before {
+        background-color: rgb(20, 20, 19);
+      }
+
+      .b {
+        font-weight: 600;
+        font-family: var(--font-anthropic-sans);
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      video {
+        max-height: 360px;
+        border-radius: var(--radius);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      /* ---- Vincent's talk: own palette + fonts, no Anthropic branding ---- */
+      :root {
+        --talk-bg: rgb(227, 218, 204);
+        --talk-text: rgb(14, 14, 14);
+        --talk-muted: rgb(14, 14, 14);
+        --talk-accent: #8a5200;
+        --talk-ink-06: rgba(20, 33, 61, 0.06);
+        --talk-ink-18: rgba(20, 33, 61, 0.18);
+        --font-talk: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --font-talk-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      .reveal .slides > section.talk,
+      .reveal .slides > section.talk > section.talk {
+        padding-left: 80px;
+        padding-right: 80px;
+      }
+
+      .reveal .slides > section.talk:has(> section) {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .reveal .slides section.talk,
+      .reveal .slides section.talk h1,
+      .reveal .slides section.talk h2,
+      .reveal .slides section.talk h3 {
+        font-family: var(--font-talk);
+        color: var(--talk-text);
+      }
+
+      .reveal .slides section.talk h1 {
+        font-size: 2.2em;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .reveal .slides section.talk h2 {
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .reveal .slides section.talk a {
+        color: var(--color-text);
+      }
+
+      .reveal .slides section.talk li {
+        margin: 0.35em 0;
+      }
+
+      .reveal .slides section.talk li::marker {
+        color: var(--color-text);
+      }
+
+      .talk .mono {
+        font-family: var(--font-talk-mono);
+        font-size: 0.5em;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-text);
+        margin: 0 0 0.4em;
+      }
+
+      .talk .mono.plain {
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--talk-muted);
+        margin-top: 0.6em;
+      }
+
+      .talk .sub {
+        font-size: 0.7em;
+        color: var(--talk-muted);
+      }
+
+      .talk .big {
+        font-size: 1.3em;
+        font-weight: 700;
+      }
+
+      .talk img.shot-img {
+        max-width: 100%;
+        border-radius: var(--radius);
+        box-shadow: 0 10px 30px rgba(20, 33, 61, 0.25);
+      }
+
+      .talk .compare {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .talk .compare img {
+        height: 317px;
+        width: auto;
+        max-width: 48%;
+        object-fit: contain;
+      }
+
+      .talk .mould-shots {
+        display: flex;
+        gap: 22px;
+        justify-content: center;
+        align-items: stretch;
+      }
+
+      .reveal .slides section.talk .mould-shots > img {
+        height: 480px;
+        width: auto;
+        margin: 0;
+      }
+
+      .talk .mould-shots .stages {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .reveal .slides section.talk .mould-shots figure {
+        position: relative;
+        margin: 0;
+        line-height: 0;
+      }
+
+      .reveal .slides section.talk .mould-shots figure img {
+        height: 146px;
+        width: auto;
+        margin: 0;
+      }
+
+      .talk .mould-shots figcaption {
+        position: absolute;
+        left: 8px;
+        bottom: 8px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        font-family: var(--font-talk-mono);
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--talk-text);
+      }
+
+      .talk .shot {
+        display: inline-block;
+        margin-top: 0.6em;
+        padding: 0.5em 0.9em;
+        border: 2px dashed var(--talk-accent);
+        border-radius: var(--radius);
+        font-family: var(--font-talk-mono);
+        font-size: 0.45em;
+        color: var(--color-text);
+        text-align: left;
+      }
+
+      .talk .flow {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 0.6em;
+      }
+
+      .talk .flow .step {
+        flex: 1;
+        background: var(--talk-ink-06);
+        border: 1px solid var(--talk-ink-18);
+        border-radius: var(--radius);
+        padding: 0.6em 0.7em;
+        font-size: 0.6em;
+        text-align: left;
+      }
+
+      .talk .flow .step .mono {
+        display: block;
+        margin-bottom: 0.3em;
+      }
+
+      .talk .flow .arrow {
+        align-self: center;
+        color: var(--color-text);
+        font-size: 1.2em;
+      }
+
+      .reveal .slides section.talk blockquote.prompt {
+        width: 100%;
+        margin: 0.6em 0;
+        padding: 0.6em 0.9em;
+        background: var(--talk-ink-06);
+        border-left: 4px solid var(--talk-accent);
+        border-radius: var(--radius);
+        font-size: 0.65em;
+        font-style: normal;
+        text-align: left;
+        box-shadow: none;
+      }
+
+      .talk blockquote.prompt::before {
+        content: "› ";
+        color: var(--color-text);
+        font-family: var(--font-talk-mono);
+      }
+
+      .reveal .slides section.talk a.btn {
+        display: inline-block;
+        margin-top: 0.4em;
+        padding: 0.25em 0.9em;
+        border: 2px solid var(--talk-accent);
+        border-radius: 999px;
+        font-family: var(--font-talk-mono);
+        font-size: 0.55em;
+        text-decoration: none;
+      }
+
+      .reveal .slides section.talk a.btn:hover {
+        background: var(--talk-accent);
+        color: var(--talk-bg);
+      }
+
+      .reveal.in-talk .controls .controls-arrow:after,
+      .reveal.in-talk .controls .controls-arrow:before {
+        background-color: var(--talk-text);
+      }
+
+      .reveal .progress span,
+      .reveal.in-talk .progress span {
+        background: var(--color-text);
+      }
+
+      .reveal .slides > section.speaker {
+        height: 720px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .speaker-card {
+        display: flex;
+        flex-direction: column;
+        height: 720px;
+        padding: 56px 80px 48px;
+        color: var(--color-text);
+      }
+
+      .speaker-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 22px;
+        letter-spacing: 0.12em;
+      }
+
+      .speaker-head span {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .reveal .speaker-head img.speaker-spark {
+        width: 32px;
+        height: 32px;
+        margin: 0;
+      }
+
+      .speaker-body {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 72px;
+      }
+
+      .reveal .speaker-body img.speaker-photo {
+        flex: none;
+        width: 340px;
+        height: 340px;
+        margin: 0;
+        border-radius: 50%;
+        box-shadow: 0 0 0 6px var(--color-claude-ivory);
+        object-fit: cover;
+      }
+
+      .speaker-text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .reveal .slides section.speaker h2.speaker-name {
+        margin: 0;
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 96px;
+        line-height: 0.95;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        color: var(--color-text);
+      }
+
+      .reveal .speaker-text p {
+        margin: 0;
+        color: var(--color-text);
+      }
+
+      .reveal .speaker-text p.speaker-role {
+        margin-top: 28px;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: 0.1em;
+      }
+
+      .reveal .speaker-text p.speaker-talk {
+        margin-top: 18px;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 26px;
+        line-height: 1.3;
+      }
+
+      .reveal .speaker-text p.speaker-blurb {
+        margin-top: 14px;
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 24px;
+        line-height: 1.3;
+      }
+
+      .speaker-foot {
+        align-self: flex-end;
+        margin-bottom: 44px;
+        text-align: right;
+      }
+
+      .reveal .speaker-foot p {
+        margin: 0;
+        color: var(--color-text);
+      }
+
+      .reveal .speaker-foot p.speaker-date {
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 32px;
+      }
+
+      .reveal .speaker-foot p.speaker-venue {
+        margin-top: 6px;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.08em;
+      }
+
+      .reveal .slides > section:has(> section.about) {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .reveal .slides > section > section.about {
+        padding-left: 80px;
+        padding-right: 80px;
+      }
+
+      .about-me-body {
+        justify-content: center;
+        gap: 64px;
+      }
+
+      .reveal .about-me-body img.speaker-photo {
+        width: 300px;
+        height: 300px;
+      }
+
+      .about-me-text {
+        text-align: left;
+      }
+
+      .about-me-body .photo-placeholder {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 300px;
+        height: 300px;
+        border: 3px dashed var(--color-claude-ivory);
+        border-radius: 50%;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: 0.1em;
+      }
+
+      .reveal .about-me-text h2 {
+        margin-bottom: 0.4em;
+      }
+
+      .reveal .about-me-text ul {
+        font-size: 0.75em;
+      }
+
+      .reveal .about-me-text li {
+        white-space: nowrap;
+      }
+
+      .reveal .slides > section#meetups {
+        padding-left: 80px;
+        padding-right: 80px;
+      }
+
+      .meetups-body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 56px;
+      }
+
+      .reveal .meetups-body img.meetups-image {
+        flex: none;
+        height: 560px;
+        width: auto;
+        max-height: none;
+        margin: 0;
+        border-radius: var(--radius);
+        box-shadow: 0 10px 30px rgba(14, 14, 14, 0.3);
+      }
+
+      .meetups-text {
+        text-align: left;
+      }
+
+      .reveal .slides > section:has(> section#panel) {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .reveal .slides > section > section#panel,
+      .reveal .slides > section > section#panel-timelines {
+        height: 720px;
+        padding: 0;
+      }
+
+      .panel-card {
+        display: flex;
+        flex-direction: column;
+        height: 720px;
+        padding: 56px 80px 48px;
+        color: var(--color-text);
+        text-align: left;
+      }
+
+      .reveal .slides section h2.panel-title {
+        margin: 36px 0 0;
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 56px;
+        line-height: 1.05;
+        color: var(--color-text);
+      }
+
+      .panelists {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 40px;
+        padding-top: 40px;
+      }
+
+      .panelist {
+        flex: 1;
+        text-align: center;
+      }
+
+      .reveal .panelist img.speaker-photo {
+        width: 230px;
+        height: 230px;
+        margin: 0;
+        border-radius: 50%;
+        box-shadow: 0 0 0 6px var(--color-claude-ivory);
+        object-fit: cover;
+      }
+
+      .reveal .panelist p {
+        margin: 0;
+        color: var(--color-text);
+      }
+
+      .reveal .panelist p.panelist-name {
+        margin-top: 22px;
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 38px;
+        line-height: 1.05;
+      }
+
+      .reveal .panelist p.panelist-role {
+        margin-top: 12px;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.08em;
+        line-height: 1.35;
+      }
+
+      .panel-timelines {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        height: 720px;
+      }
+
+      .reveal .panel-timelines img {
+        width: 760px;
+        max-height: none;
+        margin: 0;
+        background: #fff;
+        border-radius: var(--radius);
+      }
+
+      .reveal .slides section.talk ul,
+      .reveal .slides section.talk ol {
+        font-size: 0.78em;
+      }
+
+      .reveal .slides section.talk .take ul,
+      .reveal .slides section.talk .outline ol {
+        font-size: 1em;
+      }
+
+      .talk .split {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 56px;
+        text-align: left;
+      }
+
+      .talk .split > .col {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      .talk .split > .side {
+        flex: none;
+      }
+
+      .reveal .slides section.talk .split h2 {
+        font-size: 1.3em;
+        margin-bottom: 0.4em;
+      }
+
+      .reveal .slides section.talk .split ul {
+        display: block;
+        margin-left: 1.1em;
+        font-size: 0.7em;
+      }
+
+      .reveal .slides section.talk .split img {
+        display: block;
+        margin: 0;
+      }
+
+      .talk .split .link-footer {
+        margin-top: 18px;
+      }
+
+      .talk .big.line {
+        font-size: 0.95em;
+        margin: 0.7em 0 0.3em;
+      }
+
+      .talk .takes {
+        display: flex;
+        gap: 24px;
+        align-items: stretch;
+        margin-top: 0.7em;
+        text-align: left;
+      }
+
+      .talk .takes.stacked {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .talk .take {
+        flex: 1;
+        background: var(--talk-ink-06);
+        border: 1px solid var(--talk-ink-18);
+        border-radius: var(--radius);
+        padding: 0.7em 0.9em;
+        font-size: 0.62em;
+        line-height: 1.35;
+      }
+
+      .talk .take .mono {
+        display: block;
+        font-size: 0.72em;
+        font-weight: 700;
+        margin-bottom: 0.6em;
+      }
+
+      .reveal .slides section.talk .take p {
+        margin: 0 0 0.5em;
+      }
+
+      .reveal .slides section.talk .take p:last-child {
+        margin-bottom: 0;
+      }
+
+      .reveal .slides section.talk .take ul {
+        display: block;
+        margin: 0 0 0 1em;
+        padding: 0;
+      }
+
+      .talk .take .say {
+        font-family: var(--font-talk-mono);
+        font-weight: 700;
+      }
+
+      .reveal .slides section.talk code {
+        font-family: var(--font-talk-mono);
+        font-size: 0.9em;
+        padding: 0.1em 0.35em;
+        background: var(--talk-ink-06);
+        border: 1px solid var(--talk-ink-18);
+        border-radius: 4px;
+      }
+
+      .talk .setting {
+        font-size: 0.72em;
+        margin: 0 0 0.8em;
+      }
+
+      .reveal .slides section.talk blockquote.prompt.long {
+        font-size: 0.5em;
+        line-height: 1.45;
+        padding: 1em 1.2em;
+      }
+
+      .reveal .slides section.talk blockquote.reply {
+        width: 100%;
+        margin: 0.7em 0;
+        padding: 0.8em 1.1em;
+        background: var(--talk-ink-06);
+        border-left: 4px solid var(--talk-accent);
+        border-radius: var(--radius);
+        font-size: 0.68em;
+        font-style: normal;
+        line-height: 1.4;
+        text-align: left;
+        box-shadow: none;
+      }
+
+      .reveal .slides section.talk ul.dates {
+        list-style: none;
+        margin-left: 0;
+      }
+
+      .talk ul.dates.wide span {
+        min-width: 7.8em;
+      }
+
+      .talk ul.dates span {
+        display: inline-block;
+        min-width: 6.2em;
+        font-family: var(--font-talk-mono);
+        font-size: 0.8em;
+      }
+
+      .talk .outline {
+        display: flex;
+        justify-content: center;
+        gap: 90px;
+        margin: 0.5em 0 0.8em;
+        font-size: 0.78em;
+        text-align: left;
+      }
+
+      .talk .spot {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5em;
+        padding: 1em 1.4em;
+        border: 2px dashed var(--talk-accent);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.3);
+        font-family: var(--font-talk-mono);
+        font-size: 0.42em;
+        line-height: 1.5;
+        text-align: center;
+        color: var(--talk-text);
+      }
+
+      .talk .spot b {
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--talk-accent);
+      }
+
+      .talk .trio {
+        display: flex;
+        gap: 28px;
+        margin-top: 0.6em;
+      }
+
+      .talk .trio > div {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .reveal .slides section.talk .trio img,
+      .talk .trio .spot {
+        display: flex;
+        width: 100%;
+        height: 250px;
+        margin: 0;
+        object-fit: cover;
+        object-position: top left;
+      }
+
+      .reveal .slides section.talk .trio p {
+        margin: 0.5em 0 0;
+      }
+
+      .reveal .slides section.talk .trio p.name {
+        font-size: 0.7em;
+        font-weight: 700;
+      }
+
+      .reveal .slides section.talk .trio p.sub {
+        font-size: 0.55em;
+        margin-top: 0.2em;
+      }
+
+      .reveal .slides section.talk svg.doodle {
+        display: block;
+        overflow: visible;
+      }
+
+      .reveal .slides section.talk svg.doodle.inline {
+        margin: 0.6em auto 0;
+      }
+
+      .doodle .rough {
+        filter: url(#doodle-rough);
+      }
+
+      .doodle .ink {
+        fill: none;
+        stroke: var(--talk-text);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .doodle .thin {
+        stroke-width: 2;
+      }
+
+      .doodle .thick {
+        stroke-width: 5;
+      }
+
+      .doodle .soft {
+        stroke: rgba(14, 14, 14, 0.6);
+      }
+
+      .doodle .dots {
+        stroke-dasharray: 0.1 9;
+      }
+
+      .doodle .dashes {
+        stroke-dasharray: 10 9;
+      }
+
+      .doodle .paper {
+        fill: #fbfbfa;
+      }
+
+      .doodle .shade {
+        fill: rgba(33, 37, 41, 0.18);
+      }
+
+      .doodle .glass {
+        fill: rgba(255, 255, 255, 0.55);
+      }
+
+      .doodle .glint {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 4;
+        stroke-linecap: round;
+      }
+
+      .doodle .mould {
+        fill: #6f8f5a;
+        fill-opacity: 0.85;
+      }
+
+      .doodle .mould.pale {
+        fill: #e4ead8;
+        fill-opacity: 0.95;
+      }
+
+      .doodle text {
+        font-family: var(--font-talk-mono);
+        fill: var(--talk-text);
+      }
+
+      .doodle .grow,
+      .doodle .spin {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .reveal .slides section.present:not(.stack) .doodle .draw {
+          stroke-dasharray: 1 2;
+          animation: doodle-draw 0.8s ease-out both;
+          animation-delay: calc(0.3s + var(--i, 0) * 0.05s);
+        }
+
+        .reveal .slides section.present:not(.stack) .doodle .fade {
+          animation: doodle-fade 0.6s ease-out both;
+          animation-delay: calc(0.3s + var(--i, 0) * 0.05s);
+        }
+
+        .reveal .slides section.present:not(.stack) .doodle .grow {
+          animation: doodle-grow 2.6s ease-out both;
+          animation-delay: calc(1.4s + var(--d, 0s));
+        }
+
+        .reveal .slides section.present:not(.stack) .doodle .spin {
+          animation: doodle-spin 8s linear 1.5s infinite;
+        }
+      }
+
+      @keyframes doodle-draw {
+        from {
+          stroke-dashoffset: 1.2;
+          fill-opacity: 0;
+        }
+        60% {
+          fill-opacity: 0;
+        }
+        to {
+          stroke-dashoffset: 0;
+          fill-opacity: 1;
+        }
+      }
+
+      @keyframes doodle-fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes doodle-grow {
+        from {
+          transform: scale(0.05);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes doodle-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .community-label {
+        position: fixed;
+        left: 2.5vw;
+        bottom: 2.5vw;
+        z-index: 30;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: max(16px, 1.4vw);
+        letter-spacing: 0.08em;
+        color: var(--color-text);
+        pointer-events: none;
+      }
+
+      .reveal.on-first .community-label {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="doodle-rough" x="-20%" y="-30%" width="140%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="reveal">
+      <div class="community-label">CLAUDE COMMUNITY</div>
+      <div class="slides">
+        <section id="welcome" class="title-layout" data-background-color="#d97757">
+          <img class="spark" src="assets/ClaudeSpark-Ivory.png" alt="" />
+          <img class="globe" src="assets/Node-Globe.png" alt="" />
+          <p class="kicker">Claude Community</p>
+          <h1>Amsterdam</h1>
+          <p class="date-line">Year in Review<br />Wednesday 2026-12-09 · The Social Hub Amsterdam City</p>
+        </section>
+
+        <!-- AGENDA -->
+        <section id="agenda">
+          <h2>Year in Review</h2>
+          <div class="strategy-card" style="font-size: 0.5em">
+            <ul>
+              <li>
+                <span class="b">Speaker</span>&nbsp;&nbsp;Vincent Bruijn (+Q&amp;A)
+              </li>
+              <li>
+                <span class="b">Speaker</span>&nbsp;&nbsp;Lili Telek (+Q&amp;A)
+              </li>
+              <li>Break</li>
+              <li>
+                <span class="b">Panel conversation</span>
+                <ul>
+                  <li>Bauke Brenninkmeijer</li>
+                  <li>Marrallisa Kreijkes</li>
+                  <li>Evgeny Ter-Avakyan</li>
+                </ul>
+              </li>
+              <li>Drinks</li>
+            </ul>
+          </div>
+          <p class="small" style="margin-top: 16px">
+            We're <b>taking photos</b> tonight. Tell us if you'd rather not
+            be in them.
+          </p>
+        </section>
+
+        <!-- ABOUT ME, SOHAN, AMBASSADOR -->
+        <section>
+          <section id="about-me" class="about">
+            <div class="speaker-body about-me-body">
+              <img class="speaker-photo" src="assets/vincent-bruijn-gray.jpg" alt="Vincent Bruijn" />
+              <div class="about-me-text">
+                <h2>Vincent Bruijn</h2>
+                <ul>
+                  <li>Educated as Visual Artist</li>
+                  <li>Self taught software developer / engineer</li>
+                  <li>Tech Manager at <span class="b">G-STAR</span></li>
+                  <li>Digital Artist</li>
+                  <li>Claude enthusiast since Nov 2024</li>
+                  <li>Claude Community Ambassador since Feb 2026</li>
+                  <li style="font-size: 0.7em">
+                    Graphic novels, museums, philosophy, literature, language
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="about-sohan" class="about">
+            <div class="speaker-body about-me-body" style="gap: 16px">
+              <img class="speaker-photo" src="../assets/sohan-maheshwar.jpg" alt="Sohan Maheshwar" />
+              <div class="about-me-text">
+                <h2>Sohan Maheshwar</h2>
+                <ul>
+                  <li>Started career building mobile phone apps</li>
+                  <li>AI &amp; Cloud since 2017, including Amazon Alexa</li>
+                  <li>Works at <span class="b">AuthZed</span>, an authorization software startup</li>
+                  <li>Claude Community Ambassador since Oct 2026</li>
+                  <li style="font-size: 0.7em">Frisbee, trivia, visual arts</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="ambassador">
+            <h2>Claude Community Ambassador</h2>
+            <img
+              src="assets/Anthropic-ambassador.png"
+              alt="Anthropic ambassadors"
+              style="max-height: 324px"
+            />
+            <p class="link-footer">
+              <a href="https://claude.com/community/ambassadors"
+                >claude.com/community/ambassadors</a
+              >
+            </p>
+          </section>
+        </section>
+
+        <!-- FUTURE MEETUPS -->
+        <section id="future-meetups">
+          <h2>Upcoming meetups</h2>
+          <div class="strategy-card" style="font-size: 0.7em; display: inline-block; padding: 24px 48px; text-align: left">
+            <ul>
+              <li><span class="b">Mon, December 14, 2026</span><br>Amsterdam (by Swatantra Sohni)</li>
+              <li><span class="b">Wed, February 17, 2027</span><br>Amsterdam (7th edition)</li>
+              <li><span class="b">Wed, March 3, 2027</span><br>Eindhoven (4th edition)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============================ TALK START ============================ -->
+
+        <section id="talk-title" class="talk">
+          <p class="mono">talk</p>
+          <h1>My 2026 with Claude</h1>
+          <p class="sub">Key moments of the year, and what I took from them</p>
+          <p class="mono plain">Vincent Bruijn – 2026-12-09</p>
+          <svg class="doodle inline" viewBox="0 0 600 112" width="600" height="112" aria-hidden="true">
+            <g class="rough">
+              <path class="ink thin soft" d="M 14 70 Q 160 66 300 70 T 586 68" />
+              <path class="ink thin" d="M 40 61 V 79 M 87.3 61 V 79 M 134.5 61 V 79 M 181.8 61 V 79 M 229.1 61 V 79 M 276.4 61 V 79 M 323.6 61 V 79 M 370.9 61 V 79 M 418.2 61 V 79 M 465.4 61 V 79 M 512.7 61 V 79 M 560 61 V 79" />
+              <path class="ink thin paper" d="M 134.5 26 Q 136.2 34.3 144.5 36 Q 136.2 37.7 134.5 46 Q 132.8 37.7 124.5 36 Q 132.8 34.3 134.5 26 Z" />
+              <path class="ink thin paper" d="M 276.4 18 Q 278.7 29.7 290.4 32 Q 278.7 34.3 276.4 46 Q 274.1 34.3 262.4 32 Q 274.1 29.7 276.4 18 Z" />
+              <path class="ink thin paper" d="M 418.2 14 Q 420.9 27.3 434.2 30 Q 420.9 32.7 418.2 46 Q 415.5 32.7 402.2 30 Q 415.5 27.3 418.2 14 Z" />
+              <path class="ink thin paper" d="M 465.4 31 Q 466.9 38.5 474.4 40 Q 466.9 41.5 465.4 49 Q 463.9 41.5 456.4 40 Q 463.9 38.5 465.4 31 Z" />
+              <path class="ink thin paper" d="M 512.7 22 Q 514.7 32 524.7 34 Q 514.7 36 512.7 46 Q 510.7 36 500.7 34 Q 510.7 32 512.7 22 Z" />
+            </g>
+            <text x="40" y="104" font-size="15" text-anchor="middle">J</text>
+            <text x="87.3" y="104" font-size="15" text-anchor="middle">F</text>
+            <text x="134.5" y="104" font-size="15" text-anchor="middle">M</text>
+            <text x="181.8" y="104" font-size="15" text-anchor="middle">A</text>
+            <text x="229.1" y="104" font-size="15" text-anchor="middle">M</text>
+            <text x="276.4" y="104" font-size="15" text-anchor="middle">J</text>
+            <text x="323.6" y="104" font-size="15" text-anchor="middle">J</text>
+            <text x="370.9" y="104" font-size="15" text-anchor="middle">A</text>
+            <text x="418.2" y="104" font-size="15" text-anchor="middle">S</text>
+            <text x="465.4" y="104" font-size="15" text-anchor="middle">O</text>
+            <text x="512.7" y="104" font-size="15" text-anchor="middle">N</text>
+            <text x="560" y="104" font-size="15" text-anchor="middle">D</text>
+          </svg>
+        </section>
+
+        <!-- 0 — what was 2026 -->
+        <section class="talk">
+          <section id="year-in-a-tweet" class="talk">
+            <div class="split">
+              <div class="col">
+                <p class="mono">what was 2026</p>
+                <h2>The year in one tweet</h2>
+                <p class="sub">Matt Pocock</p>
+                <ul>
+                  <li>Ralph loops, skills, incomprehensible Opus 5</li>
+                  <li>It all passed by in twelve months</li>
+                  <li>Boring tweet; Claude can do better...</li>
+                </ul>
+              </div>
+              <div class="side">
+                <img
+                  class="shot-img"
+                  src="assets/Matt-Pocock-overview-2026-tweet.png"
+                  alt="Tweet by Matt Pocock: a brief history of AI coding since November 2025, month by month"
+                  style="height: 620px"
+                />
+              </div>
+            </div>
+          </section>
+          <section id="timeline" class="talk">
+            <p class="mono">Anthropic · Nov 2025 – Dec 2026</p>
+            <img
+              class="shot-img wave-svg"
+              src="assets/anthropic_timeline_nov2025_dec2026.svg"
+              alt="Timeline of Anthropic features, products and model releases from November 2025 to December 2026"
+              style="width: 100%; background: #fff; box-shadow: none"
+            />
+          </section>
+          <section id="timeline-world" class="talk">
+            <p class="mono">The world · Nov 2025 – Dec 2026</p>
+            <img
+              class="shot-img wave-svg"
+              src="assets/global_ai_events_nov2025_dec2026.svg"
+              alt="Timeline of global AI events from November 2025 to December 2026: policy, safety and society above the line, industry and markets below"
+              style="width: 100%; background: #fff; box-shadow: none"
+            />
+          </section>
+
+          <section id="timeline-conclusion">
+            <p class="mono">...in other words</p>
+            <h2>Never a dull moment!</h2>
+          </section>
+        </section>
+
+        <section id="talk-outline" class="talk">
+          <h2>Eight topics from my year</h2>
+          <div class="outline">
+            <ol>
+              <li>Skills I still use</li>
+              <li>Loop engineering</li>
+              <li>Tools I built and still use</li>
+              <li>Fable and Opus 5</li>
+              <li>Opus 5.5</li>
+            </ol>
+            <ol start="6">
+              <li>Ambition</li>
+              <li>Keep your sessions</li>
+              <li>2027 goals</li>
+            </ol>
+          </div>
+          <!-- <p class="sub">Where I can: one technical note and one non-technical note</p> -->
+        </section>
+
+        <!-- 1 — skills I still use -->
+        <section class="talk">
+          <section id="skills" class="talk">
+            <p class="mono">1 · skills I still use · March 2026</p>
+            <h2>Skills went mainstream</h2>
+            <ul class="dates wide">
+              <li><span>Dec 18, 2025</span> Launched by Anthropic</li>
+              <li><span>March 2026</span> The mainstream breakout</li>
+              <li><span>Oct 22, 2026</span> Donated to the Linux Foundation's Agentic AI Foundation</li>
+            </ul>
+            <p class="sub">It is a mature spec.</p>
+          </section>
+          <section id="skills-grill-me" class="talk">
+            <div class="split">
+              <div class="col">
+                <h2>grill-me</h2>
+                <p class="sub">A skill that keeps asking questions until your plan is clear</p>
+                <div class="takes stacked">
+                  <div class="take">
+                    <span class="mono">Technical</span>
+                    <p>I hardly copy or download skills. When I see an interesting one, I rebuild it.</p>
+                  </div>
+                  <div class="take">
+                    <span class="mono">Non-technical</span>
+                    <p>I use grill-me regularly, and it helped shaped my thinking about prompting.</p>
+                    <p>But do not over-skill, the models are smart enough.</p>
+                    <p>A skill should be behavioral steering.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="side">
+                <img class="shot-img" src="assets/grill-me.png" alt="The grill-me SKILL.md: name, description and instructions" style="width: 500px" />
+              </div>
+            </div>
+          </section>
+          <section id="skills-stern-reviewer" class="talk">
+            <div class="split">
+              <div class="col">
+                <p class="mono">technical</p>
+                <h2>Stern code reviewer</h2>
+                <ul>
+                  <li>A simple idea, taken from a tweet</li>
+                  <li>I refined it only a few times</li>
+                  <li>Simple, straight, and it covers most relevant topics</li>
+                  <li>Claude can trigger it too, and then reworks the outcome to its own judgement</li>
+                </ul>
+              </div>
+              <div class="side">
+                <img class="shot-img" src="assets/stern-code-review.png" alt="The stern-code-review SKILL.md on GitHub: name, description and the start of the workflow" style="width: 500px" />
+              </div>
+            </div>
+          </section>
+          <section id="skills-careful" class="talk">
+            <div class="split">
+              <div class="col">
+                <p class="mono">non-technical</p>
+                <h2>Don't overload your context with skills</h2>
+                <ul>
+                  <li>Too many skills: bloat, fuzziness, worse results</li>
+                  <li>Be very selective in what gets a skill</li>
+                  <li>A very specific recurring task? Make it a skill</li>
+                  <li>Mine: "social preview" makes images for my code repos</li>
+                </ul>
+              </div>
+              <div class="side">
+                <img class="shot-img" src="assets/social-preview-4-proof.png" alt="Social preview image made by my skill for the Struyckenator repo: dot portraits after Peter Struycken&apos;s Beatrix stamp" style="width: 520px" />
+              </div>
+            </div>
+            <aside class="notes">
+              Be careful in overloading your context with skills: it can lead to bloat, fuzziness and bad performance
+              due to context rot. Models are so capable already that for general recurring tasks you can just ask it to
+              do something in more abstract terms. "Stern code reviewer" is an edge case actually, as models are good
+              in doing code reviews already, though this one is configured to format its output specifically.
+            </aside>
+          </section>
+        </section>
+
+        <!-- 2 — loop engineering -->
+        <section class="talk">
+          <section id="loop-engineering" class="talk">
+            <div class="split">
+              <div class="col">
+                <p class="mono">2 · loop engineering · spring 2026</p>
+                <h2>Loop engineering</h2>
+                <ul>
+                  <li>I built an art creation loop called <strong>Vana</strong></li>
+                  <li>It makes art in my own artistic DNA</li>
+                  <li>A different model judges it</li>
+                  <li>Then it asks me for confirmation</li>
+                </ul>
+                <p class="link-footer">
+                  <a href="https://vana.y-a-v-a.org">vana.y-a-v-a.org</a>
+                </p>
+              </div>
+              <div class="side">
+                <svg class="doodle" viewBox="0 0 320 218" width="340" height="232" aria-hidden="true">
+                <g class="rough">
+                  <path class="ink soft dashes" d="M 192.5 54.9 A 80 80 0 0 1 239.6 136.4" />
+                  <path class="ink" d="M 247.9 125.2 L 239.6 136.4 L 233.9 123.8" />
+                  <path class="ink soft dashes" d="M 207 192.7 A 80 80 0 0 1 113 192.7" />
+                  <path class="ink" d="M 126.8 194.1 L 113 192.7 L 118.6 205.5" />
+                  <path class="ink soft dashes" d="M 80.4 136.4 A 80 80 0 0 1 127.5 54.9" />
+                  <path class="ink" d="M 119.3 66.2 L 127.5 54.9 L 113.7 53.4" />
+                  <circle class="ink paper" cx="160" cy="48" r="26" />
+                  <rect class="ink thin" x="147" y="36" width="26" height="24" rx="2" />
+                  <path class="ink thin" d="M 150 56 L 157 47 L 162 52 L 166 46 L 170 56" />
+                  <circle class="ink paper" cx="229.3" cy="168" r="26" />
+                  <path class="ink" d="M 218 168 L 226 177 L 241 159" />
+                  <circle class="ink paper" cx="90.7" cy="168" r="26" />
+                  <circle class="ink thin" cx="90.7" cy="160" r="7" />
+                  <path class="ink thin" d="M 78 183 Q 78 170 90.7 170 Q 103.4 170 103.4 183" />
+                  <g class="spin"><path class="ink thin paper" d="M 160 111 Q 162.8 125.2 177 128 Q 162.8 130.8 160 145 Q 157.2 130.8 143 128 Q 157.2 125.2 160 111 Z" /></g>
+                </g>
+                <text x="160" y="14" font-size="15" text-anchor="middle">make</text>
+                <text x="262" y="173" font-size="15">judge</text>
+                <text x="58" y="173" font-size="15" text-anchor="end">me</text>
+              </svg>
+              </div>
+            </div>
+          </section>
+          <section id="loop-engineering-shot" class="talk">
+            <div class="compare">
+              <img class="shot-img" src="assets/vana-the-original.png" alt="Vana work 'The Original': a certificate of authenticity page, edition 1 of 1" />
+              <img class="shot-img" src="assets/vana-mondrian.png" alt="Vana work 'Composition in Red, Yellow and Blue (32 × 32)', after Piet Mondrian: the painting lives in the browser tab icon" />
+            </div>
+            <p class="mono plain">vana.y-a-v-a.org · two works from June 2026</p>
+          </section>
+        </section>
+
+        <!-- 3 — tools I built and still use -->
+        <section class="talk">
+          <section id="tools" class="talk">
+            <p class="mono">3 · tools I built and still use</p>
+            <h2>I'm as eager to build as an LLM</h2>
+            <ul>
+              <!-- <li>Software factories everywhere this year. Steve Yegge built five.</li> -->
+              <li>Many GitHub projects start with energy and die a silent death</li>
+              <li>What did I build this year that I still use?</li>
+            </ul>
+            <p class="big line">A selection...</p>
+            <svg class="doodle inline" viewBox="0 0 540 140" width="540" height="140" aria-hidden="true">
+            <g class="rough">
+              <path class="ink thin soft" d="M 10 132 Q 130 127 270 132 T 530 130" />
+              <path class="ink paper" d="M 36 132 V 80 Q 36 56 60 56 Q 84 56 84 80 V 132" />
+              <path class="ink thin soft" d="M 60 72 V 96 M 51 81 H 69" />
+              <path class="ink paper" d="M 112 132 V 94 Q 112 70 136 70 Q 160 70 160 94 V 132" />
+              <path class="ink thin soft" d="M 136 86 V 110 M 127 95 H 145" />
+              <path class="ink paper" d="M 188 132 V 72 Q 188 48 212 48 Q 236 48 236 72 V 132" />
+              <path class="ink thin soft" d="M 212 64 V 88 M 203 73 H 221" />
+              <path class="ink thin soft dots" d="M 270 40 V 128" />
+              <path class="ink thin" d="M 336 106 V 62" />
+              <path class="ink thin paper" d="M 336 86.2 Q 318 81.8 321 64.2 Q 336 68.6 336 86.2 Z" />
+              <path class="ink thin paper" d="M 336 77.4 Q 354 73 351 55.400000000000006 Q 336 59.8 336 77.4 Z" />
+              <path class="ink paper" d="M 322 132 L 316 106 H 356 L 350 132 Z" />
+              <path class="ink thin" d="M 412 106 V 50" />
+              <path class="ink thin paper" d="M 412 80.8 Q 394 75.19999999999999 397 52.800000000000004 Q 412 58.4 412 80.8 Z" />
+              <path class="ink thin paper" d="M 412 69.6 Q 430 64 427 41.60000000000001 Q 412 47.199999999999996 412 69.6 Z" />
+              <path class="ink paper" d="M 398 132 L 392 106 H 432 L 426 132 Z" />
+              <path class="ink thin" d="M 488 106 V 66" />
+              <path class="ink thin paper" d="M 488 88 Q 470 84 473 68 Q 488 72 488 88 Z" />
+              <path class="ink thin paper" d="M 488 80 Q 506 76 503 60 Q 488 64 488 80 Z" />
+              <path class="ink paper" d="M 474 132 L 468 106 H 508 L 502 132 Z" />
+              <path class="ink thin paper" d="M 432 11 Q 433.8 20.2 443 22 Q 433.8 23.8 432 33 Q 430.2 23.8 421 22 Q 430.2 20.2 432 11 Z" />
+            </g>
+          </svg>
+          </section>
+          <section id="tools-four" class="talk">
+            <h2>Four that I still use</h2>
+            <div class="trio" style="max-width: 1000px; margin-left: auto; margin-right: auto">
+              <div>
+                <img class="shot-img" src="assets/pedro-grid.jpg" alt="Pedro showing a folder of Peter de Rijcke paintings as a grid, with the metadata fields of the selected painting on the right" />
+                <p class="name">Pedro</p>
+                <p class="sub">Image meta data management</p>
+              </div>
+              <div>
+                <img class="shot-img" src="assets/twain-markdown-rendered.png" alt="A Markdown file rendered in Twain" />
+                <p class="name">Twain</p>
+                <p class="sub">The Markdown reader</p>
+              </div>
+            </div>
+          </section>
+          <section id="tools-status-line" class="talk">
+            <h2>Status line</h2>
+            <p class="sub">For Claude Code · improved over months</p>
+            <img
+              class="shot-img"
+              src="assets/statusline.png"
+              alt="My Claude Code status line in a terminal: model, version, folder, git branch, context use, session time, usage limits and a clock"
+              style="width: 100%; margin-top: 0.6em"
+            />
+          </section>
+          <section id="tools-hylon-symposium" class="talk">
+            <img
+              class="shot-img"
+              src="assets/hylon-symposium.png"
+              alt="Hylon Symposium dashboard: eight upcoming meetups in Amsterdam and Eindhoven with their checklist progress, a list of overdue tasks, and a chat with the agent on the right"
+              style="max-height: 490px"
+            />
+            <p class="mono plain">Hylon Symposium · the agent I use for managing meetups</p>
+          </section>
+          <section id="tools-lessons" class="talk">
+            <h2>Eagerness vs. ambition</h2>
+            <div class="takes">
+              <div class="take">
+                <span class="mono">Technical</span>
+                <p>All four solve a task I keep running into myself.</p>
+                <p>They started small and grew through use.</p>
+                <p>Token-maxxing ≠ quality maxxing.</p>
+              </div>
+              <div class="take">
+                <span class="mono">Non-technical</span>
+                <p>Building is cheap now. Using it is the test.</p>
+                <p>Before you build: will I need this again next week?</p>
+                <p>The same goes for prompts and skills: most are made once and never used again.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- 4 — Fable and Opus 5 -->
+        <section class="talk">
+          <section id="new-models" class="talk">
+            <div class="split">
+              <div class="col">
+                <p class="mono">4 · Fable and Opus 5 · June – Sept 2026</p>
+                <h2>Fable arrived. So did Opus 5.</h2>
+                <ul class="dates">
+                  <li><span>June 9</span> Fable</li>
+                  <li><span>July</span> Opus 5</li>
+                  <!-- <li><span>Sept 1</span> Fable 5.1</li>
+                  <li><span>Nov 9</span> Fable 5.2</li> -->
+                </ul>
+                <p class="sub">Opus 5: phew, that was a hard model to communicate with.</p>
+              </div>
+              <div class="side">
+                <svg class="doodle" viewBox="0 0 300 205" width="320" height="219" aria-hidden="true">
+                <g class="rough">
+                  <path class="ink paper" d="M 26 20 H 144 Q 160 20 160 36 V 74 Q 160 90 144 90 H 62 L 34 112 L 40 90 H 26 Q 10 90 10 74 V 36 Q 10 20 26 20 Z" />
+                  <path class="ink thin" d="M 30 44 H 140 M 30 58 H 122 M 30 72 H 96" />
+                  <path class="ink paper" d="M 146 105 H 274 Q 290 105 290 121 V 164 Q 290 180 274 180 H 262 L 266 200 L 238 180 H 146 Q 130 180 130 164 V 121 Q 130 105 146 105 Z" />
+                  <path class="ink thin" d="M 148 128 q 8 -14 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0" />
+                  <path class="ink thin" d="M 148 146 c 14 -16 22 16 36 0 s 20 14 34 -2 s 22 18 40 2" />
+                  <path class="ink thin" d="M 148 164 q 6 10 12 0 t 12 0 t 12 0 t 12 0 t 12 0" />
+                </g>
+                <text x="66" y="176" font-size="64" text-anchor="middle" style="fill: var(--talk-text); font-weight: 700; font-family: var(--font-talk)">?</text>
+              </svg>
+              </div>
+            </div>
+          </section>
+          <section id="new-models-shot" class="talk">
+            <p class="mono">Opus 5 · in its own words</p>
+            <blockquote class="reply">
+              "That&apos;s a real limitation worth stating rather than papering over: the audit reliably says
+              &quot;this text carries little information&quot;, but whether that&apos;s a defect or a fact about Roman
+              brickmaking is a question for a human."
+            </blockquote>
+            <blockquote class="reply">
+              "That&apos;s worth fixing properly rather than explaining away — a metric that cries wolf stops being read"
+            </blockquote>
+          </section>
+          <section id="new-models-shot-long" class="talk">
+            <p class="mono">Opus 5 · in its own words</p>
+            <blockquote class="reply">
+              "The others: reports stamped with the wrong corpus, floors located by filename across rebuilds,
+              compare.py about to tabulate the old models against the new floors, and the tokenizer being half of a
+              perplexity&apos;s identity — that last one demonstrated rather than argued, by the classical floor moving
+              158.8 → 149.8 on a corpus that changed by three words."
+            </blockquote>
+          </section>
+        </section>
+
+        <!-- 5 — Opus 5.5 -->
+        <section class="talk">
+          <section id="opus-5-5" class="talk">
+            <div class="split">
+              <div class="col">
+                <p class="mono">5 · Opus 5.5 · Sept 22, 2026</p>
+                <h2>Opus 5.5</h2>
+                <p class="sub">Such a good model. It is kind, it works hard, and it delivers.</p>
+                <ul>
+                  <li>Sept 26: I built <strong>Mould</strong>, a macOS app</li>
+                  <li>It slowly grows mould over your screen</li>
+                  <li>To stay ahead of brainrot: your screen rots first</li>
+                </ul>
+              </div>
+              <div class="side">
+                <svg class="doodle" viewBox="0 0 300 226" width="330" height="249" aria-hidden="true">
+                <g class="rough">
+                  <rect class="ink paper" x="20" y="20" width="260" height="160" rx="10" />
+                  <path class="ink thin soft" d="M 40 46 H 150 M 40 62 H 120 M 40 78 H 140 M 120 150 H 250 M 150 164 H 250" />
+                  <path class="ink" d="M 130 180 L 122 212 H 178 L 170 180" />
+                  <path class="ink" d="M 96 214 H 204" />
+                  <g class="grow" style="--d: 0s">
+                    <circle class="mould" cx="236" cy="60" r="26" />
+                    <circle class="mould" cx="210" cy="46" r="14" />
+                    <circle class="mould" cx="252" cy="86" r="15" />
+                    <circle class="mould pale" cx="224" cy="78" r="10" />
+                    <circle class="mould pale" cx="244" cy="50" r="9" />
+                    <circle class="ink thin soft dots" cx="236" cy="60" r="33" />
+                  </g>
+                  <g class="grow" style="--d: 0.9s">
+                    <circle class="mould" cx="66" cy="144" r="22" />
+                    <circle class="mould" cx="92" cy="158" r="13" />
+                    <circle class="mould" cx="48" cy="126" r="11" />
+                    <circle class="mould pale" cx="72" cy="138" r="8" />
+                    <circle class="ink thin soft dots" cx="66" cy="144" r="29" />
+                  </g>
+                  <g class="grow" style="--d: 1.8s">
+                    <circle class="mould" cx="160" cy="112" r="10" />
+                    <circle class="mould pale" cx="172" cy="122" r="6" />
+                  </g>
+                </g>
+              </svg>
+              </div>
+            </div>
+          </section>
+          <section id="opus-5-5-prompt" class="talk">
+            <p class="mono">the original prompt</p>
+            <blockquote class="prompt long">
+              /goal I want a MacOS swift application that renders a slowly growing mould on top of your screen,
+              partly transparent, but slowly claiming screen real-estate. A specifc key combination clears the mould;
+              as a warning you've been behind your screen too long; say it slowly grows within the span of 1 hour.
+              Mimic mould on oranges or strawberries, with their specific color; go wild in making it look as real as
+              possible. I think it should be possible to make it as a front-most layer (of course just behind the
+              screensaver; activating the screensaver or locking the screen should also reset the mould growth). Make
+              any decision to your own judgement but keep in mind that it would be greatest if a user would say "ieuw!
+              that's mouldy!" so a laugh is OK, because the idea is fun but also because the implementation is very
+              very good. feel free to use some Ui library, if there is. write tests where applicable, use the command
+              line tools over xcode ui as much as possible.
+            </blockquote>
+          </section>
+          <section id="opus-5-5-mould-shot" class="talk">
+            <div class="mould-shots">
+              <img class="shot-img" src="assets/mould-orange-45-min.jpg" alt="Mould after 45 minutes: olive-green and blue-green colonies with white fluffy edges cover most of a window on an orange desktop" />
+              <div class="stages">
+                <figure>
+                  <img class="shot-img" src="assets/mould-orange-10-min.jpg" alt="Mould after 10 minutes: a few small fuzzy dots" />
+                  <figcaption>10 min</figcaption>
+                </figure>
+                <figure>
+                  <img class="shot-img" src="assets/mould-orange-25-min.jpg" alt="Mould after 25 minutes: several green colonies with white rims" />
+                  <figcaption>25 min</figcaption>
+                </figure>
+                <figure>
+                  <img class="shot-img" src="assets/mould-orange-60-min.jpg" alt="Mould after 60 minutes: the screen is almost fully covered" />
+                  <figcaption>60 min</figcaption>
+                </figure>
+              </div>
+            </div>
+            <p class="mono plain">Mould after 45 minutes · built Sept 26, 2026</p>
+          </section>
+          <section id="opus-5-5-output-shot" class="talk">
+            <img
+              class="shot-img"
+              src="assets/mould-claude-code-output.png"
+              alt="Claude Code output at the end of the Mould session: it liked the seam between two colonies, asks to test the key combination, and suggests more fruit and more gross options"
+              style="width: 100%"
+            />
+            <p class="mono plain">Claude Code, at the end of the session</p>
+          </section>
+          <section id="opus-5-5-lessons" class="talk">
+            <h2>What I learned from Mould</h2>
+            <div class="takes">
+              <div class="take">
+                <span class="mono">Non-technical</span>
+                <p><code>/goal</code> needs a full project kickoff brief.</p>
+                <p>Write it as you would for a colleague who will deliver the task end to end.</p>
+                <p>Also say that the output has to be reviewed and validated.</p>
+              </div>
+              <div class="take">
+                <span class="mono">Technical</span>
+                <p>The main goal was met in 23 minutes.</p>
+                <p>After that, at least an hour on one small detail: making screenshots.</p>
+                <p>The cause: an odd requirement of mine, and unclear macOS Swift details.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              Use the "/goal" trigger in your prompt, but you need to be explicit in what you expect. Consider it as a
+              full project kickoff brief you give to a colleague with the expectation that she will deliver the task
+              end to end. So one also needs to be explicit in that the task output has been reviewed and validated.
+              The main goal was met in 23 minutes, but afterwards we spent at least an hour to fix one nitty gritty
+              detail around making screenshots.
+            </aside>
+          </section>
+        </section>
+
+        <!-- 6 — ambition -->
+        <section class="talk">
+          <section id="ambition-article-image">
+            <div class="split">
+              <div class="col">
+                <p class="mono">6 · ambition · Oct 13, 2026</p>
+                <h2>How to be more ambitious</h2>
+                <p class="sub">Felix Rieseberg</p>
+                <ul>
+                  <li>This blog post really challenged me</li>
+                  <li>It is my guide since</li>
+                  <li>I can do better...</li>
+                </ul>
+              </div>
+              <div class="side">
+                <img
+                  class="shot-img"
+                  src="assets/felix-riesenberger-ambition.png"
+                  alt="Felix Rieseberg blog post on being more ambitious"
+                  style="height: 620px"
+                />
+              </div>
+            </div>
+          </section>
+          
+          <section id="ambition" class="talk">
+            <div class="split">
+              <div class="col">
+                <h2>"We're not ambitious enough"</h2>
+                <p class="sub">Four directions from the post</p>
+                <div class="flow" style="display: grid; grid-template-columns: 1fr 1fr">
+                  <div class="step">
+                    <span class="mono">Speed</span>
+                    The same work, faster.
+                  </div>
+                  <div class="step">
+                    <span class="mono">Altitude</span>
+                    Ask for the outcome, not the task.
+                  </div>
+                  <div class="step">
+                    <span class="mono">Depth</span>
+                    Do the task the way the best expert in the field would.
+                  </div>
+                  <div class="step">
+                    <span class="mono">Range</span>
+                    Bring in more fields than was ever economical before.
+                  </div>
+                </div>
+              </div>
+              <div class="side">
+                <svg class="doodle" viewBox="0 0 260 215" width="300" height="248" aria-hidden="true">
+                <g class="rough">
+                  <path class="ink thin soft" d="M 0 200 Q 130 194 252 200" />
+                  <path class="ink paper" d="M 30 200 L 110 78 L 138 114 L 170 50 L 240 200 Z" style="fill-opacity: 0.55" />
+                  <path class="ink thin" d="M 153 84 L 163 95 L 171 84 L 179 96 L 186 85" />
+                  <path class="ink thin soft dots" d="M 30 196 C 70 192 96 150 120 140 S 150 112 162 74" />
+                  <path class="ink" d="M 170 50 V 14" />
+                  <path class="ink shade" d="M 170 16 L 198 25 L 170 35 Z" />
+                  <circle class="ink thin paper" cx="16" cy="170" r="7" />
+                  <path class="ink thin" d="M 16 177 V 192 M 16 182 L 8 188 M 16 182 L 25 186 M 16 192 L 10 200 M 16 192 L 22 200" />
+                  <path class="ink thin paper" d="M 222 32 Q 224 42 234 44 Q 224 46 222 56 Q 220 46 210 44 Q 220 42 222 32 Z" />
+                </g>
+              </svg>
+              </div>
+            </div>
+            <!-- <aside class="notes">
+              Be more ambitious blogpost (13 October 2026). This blogpost really challenged me, it's my guide since.
+            </aside> -->
+          </section>
+
+          <section id="ambition-apps-maps" class="talk">
+            <div class="compare" style="align-items: center">
+              <img class="shot-img" style="height: auto; width: 49%; max-width: 49%" src="assets/Swift_JJ.png" alt="macOS app showing an unfolded world map cut along tectonic plates, with layout, colouring and layer settings on the right" />
+              <img class="shot-img" style="height: auto; width: 49%; max-width: 49%" src="assets/Swift_Myriamap.png" alt="Myriamap, a macOS app showing an unfolded world map cut along timezone borders, with the local time in every zone" />
+            </div>
+            <p class="mono plain">JJ · Myriamap · macOS apps in Swift</p>
+          </section>
+
+          <section id="ambition-apps-clock-mould" class="talk">
+            <div class="compare" style="align-items: center">
+              <img class="shot-img" style="height: 300px; width: auto; max-width: 30%" src="assets/Swift_TextClock.png" alt="TextClock, a small black macOS window that tells the time in words: it's five to four" />
+              <img class="shot-img" style="height: auto; width: 66%; max-width: 66%" src="assets/Swift_Mould.png" alt="Mould, a macOS app, growing green and blue mould colonies over a browser window showing the meetup page" />
+            </div>
+            <p class="mono plain">TextClock · Mould · macOS apps in Swift</p>
+          </section>
+
+          <section id="ambition-belief" class="talk">
+            <h2>We're capped by what we believe is possible</h2>
+            <p class="sub">People trust themselves only in narrow disciplines.<br />Believing you can do more leads to doing more:</p>
+            <ul>
+              <li>Believe it is possible</li>
+              <li>Watch someone else do it</li>
+              <li>Give yourself permission to fail</li>
+            </ul>
+            <!-- <p class="sub">An old problem. It matters more when capabilities jump every few weeks.</p> -->
+          </section>
+          <section id="ambition-mine" class="talk">
+            <h2>What I did with it</h2>
+            <div class="takes">
+              <div class="take">
+                <span class="mono">Technical</span>
+                <p>I look for projects that take more effort, and that give me more than I expected.</p>
+                <p>I built several macOS apps and handed over all implementation details. I don't know Swift.</p>
+              </div>
+              <div class="take">
+                <span class="mono">Non-technical</span>
+                <p>My prompts were very intentional, and hardly technical.</p>
+                <p>I add a challenge to the prompt, like:</p>
+                <p class="say">"do your best to amaze me"</p>
+              </div>
+            </div>
+            <aside class="notes">
+              Bigger projects, raising the bar: I built several MacOS apps because I liked them, and they were ambitious
+              as I had to offload basically all implementation details. The prompts were very intentional and hardly
+              technical, because I don't know Swift.
+            </aside>
+          </section>
+
+          <section id="ambition-jj-prompt" class="talk">
+            <img
+              class="shot-img"
+              src="assets/JJ_initial_prompt.png"
+              alt="The initial prompt for JJ: build a Swift app that showcases the myriahedral map projection of earth, as a homage to Jarke van Wijk"
+              style="max-height: 576px"
+            />
+          </section>
+        </section>
+
+        <!-- 7 — keep your sessions -->
+        <section class="talk">
+          <section id="keep-sessions" class="talk">
+            <div class="split">
+              <div class="col">
+                <p class="mono">7 · keep your sessions · since Nov 2025</p>
+                <h2>Keep your sessions</h2>
+                <p class="setting"><code>"cleanupPeriodDays": 999999</code></p>
+                <ul>
+                  <li>One Claude Code setting, so old sessions are not cleaned up</li>
+                  <li>I set it in Nov 2025. A very good decision.</li>
+                  <li>A year of sessions shows how I prompt, and what to change</li>
+                </ul>
+              </div>
+              <div class="side">
+                <svg class="doodle" viewBox="0 0 290 215" width="320" height="237" aria-hidden="true">
+                <g class="rough">
+                  <path class="ink thin paper" d="M 50 96 V 52 H 90 L 98 62 H 130 V 96 Z" />
+                  <path class="ink thin paper" d="M 108 96 V 38 H 148 L 156 48 H 188 V 96 Z" />
+                  <path class="ink thin paper" d="M 166 96 V 60 H 194 L 200 68 H 222 V 96 Z" />
+                  <path class="ink paper" d="M 30 92 H 236 V 202 H 30 Z" />
+                  <rect class="ink thin paper" x="98" y="122" width="70" height="30" rx="3" />
+                  <path class="ink" d="M 114 176 H 152" />
+                  <circle class="glass" cx="236" cy="72" r="28" />
+                  <path class="glint" d="M 218 66 A 20 20 0 0 1 228 54" />
+                  <circle class="ink thick" cx="236" cy="72" r="28" />
+                  <path class="ink" d="M 256 93 L 276 116" style="stroke-width: 9" />
+                </g>
+                <text x="133" y="143" font-size="16" text-anchor="middle" style="fill: var(--talk-text)">2026</text>
+              </svg>
+              </div>
+            </div>
+          </section>
+          <section id="keep-sessions-bench" class="talk">
+            <div class="split">
+              <div class="col">
+                <p class="mono">technical</p>
+                <h2>Session Bench</h2>
+                <p class="sub">A tool that analyzes your prompting. I used it twice this year.</p>
+                <ul>
+                  <li>It showed how my process and prompting changed</li>
+                  <li>Partly the models changed, partly I learned</li>
+                  <li>Statistics from real day-to-day usage</li>
+                  <li>It was harsh on me: homework for 2027</li>
+                </ul>
+              </div>
+              <div class="side">
+                <img class="shot-img" src="assets/session-bench.png" alt="First page of my Session Bench report of December 7, 2026: 970 sessions, 4499 prompts, 2.5% rework rate, 53.5% of code edits checked, 10% of pushes with review, and a table of contents" style="width: 470px" />
+              </div>
+            </div>
+          </section>
+          <section id="keep-sessions-why" class="talk">
+            <h2>But why? What for?</h2>
+            <p class="sub">Reviewing your own prompts makes you a better prompter</p>
+            <ul>
+              <li>Your intentions become clearer for the model</li>
+              <li>Tokens and prompt caching are used better: lower cost</li>
+              <li>Output is checked before it is committed: better quality</li>
+              <li>The right information in CLAUDE.md or AGENTS.md: less repetition</li>
+              <li>Subagents do the heavy reading: a cleaner context</li>
+            </ul>
+          </section>
+          <section id="keep-sessions-result" class="talk">
+            <h2>What it leads to</h2>
+            <div class="flow">
+              <div class="step">
+                <span class="mono">Autonomy</span>
+                Less repetition of instructions, so the agent can do more on its own.
+              </div>
+              <div class="step">
+                <span class="mono">Cost</span>
+                Less cost.
+              </div>
+              <div class="step">
+                <span class="mono">Quality</span>
+                Higher quality output.
+              </div>
+            </div>
+            <p class="big line">Like teaching a colleague to work more independently.<br />A management classic.</p>
+            <p class="sub">Non-technical: look back at your older work with Claude. It shows how your prompting changed.</p>
+            <aside class="notes">
+              It's like educating your colleague to work more autonomously and more cost efficient resulting in better
+              output. It's basically a management classic. I need to improve on this.
+            </aside>
+          </section>
+        </section>
+
+        <!-- 8 — 2027 goals -->
+        <section class="talk">
+          <section id="ambassadorship" class="talk">
+            <div class="split">
+              <div class="col">
+                <p class="mono">8 · 2027 goals · ambassadorship</p>
+                <h2>I will continue in 2027</h2>
+                <ul>
+                  <li>Six Amsterdam meetups are in my calendar already</li>
+                  <li>Technical and non-technical, both stay</li>
+                  <li>I will do my best to serve the community</li>
+                  <li>Want to give a talk? Let me know</li>
+                </ul>
+                <p class="big line">Hope to see you then</p>
+              </div>
+              <div class="side">
+                <img class="shot-img" src="assets/meetup.jpg" alt="A full room at a Claude Code meetup in Amsterdam: the audience seen from the back, two speakers at the screen" style="width: 540px" />
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="takeaways" class="talk">
+          <p class="mono">takeaways</p>
+          <h2>Three things to take home</h2>
+          <ol>
+            <li>
+              <strong>Few skills, and make them your own</strong><br />
+              Rebuild a skill rather than download it. Keep skills for very specific recurring tasks.
+            </li>
+            <li>
+              <strong>Ask for the outcome, not the task</strong><br />
+              Brief Claude like a colleague who delivers end to end, and say how the result must be checked.
+            </li>
+            <li>
+              <strong>Keep your sessions, and read them back</strong><br />
+              Your own prompts show what to change.
+            </li>
+          </ol>
+        </section>
+
+        <!-- ============================ TALK END ============================ -->
+
+        <!-- ABOUT LILI -->
+        <section>
+          <section id="about-lili" class="about">
+            <div class="speaker-body about-me-body">
+              <!-- TODO replace with <img class="speaker-photo" src="../assets/lili-telek.jpg" alt="Lili Telek" /> -->
+              <div class="photo-placeholder">PHOTO</div>
+              <div class="about-me-text">
+                <h2>Lili Telek</h2>
+                <ul>
+                  <li>Working with Claude</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- BREAK -->
+        <section id="break" data-background-color="#d97757">
+          <h2 style="font-size: 4em; margin: 0 0 0.25em">Break</h2>
+          <img src="assets/ClaudeSpark-Ivory.png" alt="" style="width: 340px; height: 340px; margin: 0" />
+        </section>
+
+        <!-- PANEL -->
+        <section>
+          <section id="panel" data-background-color="#d97757">
+            <div class="panel-card">
+              <header class="speaker-head">
+                <span><img class="speaker-spark" src="assets/ClaudeSpark-Ivory.png" alt="" />PANEL</span>
+                <span>AMSTERDAM · YEAR IN REVIEW</span>
+              </header>
+              <h2 class="panel-title">A recap of 2026 and a look at 2027</h2>
+              <div class="panelists">
+                <div class="panelist">
+                  <img class="speaker-photo" src="../assets/bauke-brenninkmeijer.webp" alt="Bauke Brenninkmeijer" />
+                  <p class="panelist-name">Bauke<br />Brenninkmeijer</p>
+                  <p class="panelist-role">AI RESEARCH ENGINEER<br />ORQ.AI</p>
+                </div>
+                <div class="panelist">
+                  <img class="speaker-photo" src="../assets/marrallisa-kreijkes.jpg" alt="Marrallisa Kreijkes" />
+                  <p class="panelist-name">Marrallisa<br />Kreijkes</p>
+                  <p class="panelist-role">DIGITAL TRANSFORMATION CONSULTANT<br />N8N AMBASSADOR</p>
+                </div>
+                <div class="panelist">
+                  <img class="speaker-photo" src="../assets/evgeny-ter-avakyan.jpg" alt="Evgeny Ter-Avakyan" />
+                  <p class="panelist-name">Evgeny<br />Ter-Avakyan</p>
+                  <p class="panelist-role">PRODUCT MANAGER<br />NEBIUS</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="panel-timelines" data-background-color="#d97757">
+            <div class="panel-timelines">
+              <img
+                class="wave-svg"
+                src="assets/anthropic_timeline_nov2025_dec2026.svg"
+                alt="Timeline of Anthropic features, products and model releases from November 2025 to December 2026"
+              />
+              <img
+                class="wave-svg"
+                src="assets/global_ai_events_nov2025_dec2026.svg"
+                alt="Timeline of global AI events from November 2025 to December 2026"
+              />
+            </div>
+          </section>
+        </section>
+
+        <!-- CALL FOR SPEAKERS -->
+        <section id="call-for-speakers">
+          <h2>Your turn next?</h2>
+          <div
+            class="strategy-card"
+            style="font-size: 0.7em; display: inline-block"
+          >
+            <p class="b">Give a talk at the next meetup</p>
+            <p>Big or small, demo or story — we want to hear it.</p>
+            <p>Let's keep sharing our learnings</p>
+            <img
+              src="assets/linkedin_vincent_bruijn.png"
+              alt="LinkedIn QR — Vincent Bruijn"
+              style="max-height: 202px; max-width: 100%; margin-top: 10px"
+            />
+            <p class="link-footer" style="margin-top: 10px">
+              Reach out →
+              <a href="https://www.linkedin.com/in/vincentbruijn/"
+                >linkedin.com/in/vincentbruijn</a
+              >
+            </p>
+          </div>
+        </section>
+
+        <section id="thanks">
+          <h2>Thank you, Amsterdam</h2>
+          <div
+            class="strategy-card"
+            style="font-size: 0.7em; text-align: center; display: inline-block; padding: 24px 40px"
+          >
+            <p class="b">repo</p>
+            <img
+              src="assets/github_y-a-v-a_repo.png"
+              alt="GitHub QR — y-a-v-a"
+              style="max-height: 187px; max-width: 100%"
+            />
+            <p class="small">github.com/y-a-v-a</p>
+          </div>
+          <p class="small" style="margin-top: 20px">
+            Organized by <span class="b">Vincent Bruijn</span> and <span class="b">Sohan Maheshwar</span>
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+    <script>
+      document.querySelectorAll("section.talk").forEach((s) => {
+        s.dataset.backgroundColor = "rgb(227, 218, 204)";
+      });
+
+      document.querySelectorAll(".doodle").forEach((svg) => {
+        svg
+          .querySelectorAll("path, circle, ellipse, rect, line, polyline, polygon, text")
+          .forEach((el, i) => {
+            const style = getComputedStyle(el);
+            const drawable =
+              el.tagName !== "text" &&
+              style.stroke !== "none" &&
+              style.strokeDasharray === "none";
+            if (drawable) el.setAttribute("pathLength", "1");
+            el.classList.add(drawable ? "draw" : "fade");
+            el.style.setProperty("--i", el.dataset.i ?? i);
+          });
+      });
+
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0,
+        hash: true,
+        transition: "slide",
+        transitionSpeed: "default",
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+        autoPlayMedia: true,
+      });
+
+      const syncTalkChrome = (slide) => {
+        const reveal = document.querySelector(".reveal");
+        reveal.classList.toggle("in-talk", slide.classList.contains("talk"));
+        reveal.classList.toggle("on-first", Reveal.isFirstSlide());
+        slide.querySelectorAll(":scope > img.wave-svg, :scope > div > img.wave-svg").forEach((img) => {
+          img.src = img.getAttribute("src").split("?")[0] + "?t=" + Date.now();
+        });
+      };
+      Reveal.on("ready", (e) => syncTalkChrome(e.currentSlide));
+      Reveal.on("slidechanged", (e) => syncTalkChrome(e.currentSlide));
+    </script>
+  </body>
+</html>

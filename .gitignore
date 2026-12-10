@@ -4,7 +4,7 @@
 # capture-slides.sh tooling cache
 .capture-slides/
 claude-session*.html
-assets/*.otf
+assets/*
 2026-06-18/assets/artistic-DNA-screencast*.mov
 *.zip
 **/slides/**
