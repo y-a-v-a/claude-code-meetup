@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Community Amsterdam · 2026-10-29</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #1f1e1d;
+        color: #faf9f5;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      #viewer {
+        width: 100vw;
+        height: 100vh;
+      }
+      #status {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 2em;
+        text-align: center;
+        font-size: 1.2em;
+        pointer-events: none;
+      }
+      #status[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="viewer"></div>
+    <p id="status">Loading the deck…</p>
+
+    <script type="module">
+      const DECK = "Claude Community Amsterdam.pptx";
+      const VIEWER = "https://esm.sh/pptx-vanilla-viewer@4.12.0?bundle";
+
+      const status = document.getElementById("status");
+      const fail = (message) => {
+        status.hidden = false;
+        status.textContent = message;
+      };
+
+      if (location.protocol === "file:") {
+        fail("Open this page through a local web server, not as a file.");
+      } else {
+        try {
+          const { createPptxViewer } = await import(VIEWER);
+          window.viewer = createPptxViewer(document.getElementById("viewer"), {
+            source: encodeURIComponent(DECK),
+            readOnly: true,
+            showToolbar: false,
+            onLoad: ({ slideCount }) => {
+              status.hidden = true;
+              document.documentElement.dataset.slides = slideCount;
+            },
+            onError: (error) => fail(`The deck could not be shown: ${error?.message ?? error}`),
+          });
+        } catch (error) {
+          fail(`The viewer could not be loaded: ${error.message}`);
+        }
+      }
+    </script>
+  </body>
+</html>

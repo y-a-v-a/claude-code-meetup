@@ -59,3 +59,7 @@ Presented at NP3, Groningen. Covers an introduction to Claude and Claude code an
 ![2026-02-19 slide](2026-02-19-slide.png)
 
 Presented at The Social Hub City, Amsterdam. Covers Claude Code's journey from its research preview launch to today: how it evolved from a rigid CLI tool into a principled autonomous agent, reflections on vibe coding, a Bob Ross-inspired coding agent experiment, and tips on cherishing your configuration setup.
+
+---
+
+© 2026 Vincent Bruijn
