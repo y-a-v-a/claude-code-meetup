@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Community meetup decks</title>
+    <style>
+      @font-face {
+        font-family: "Anthropic Sans Display";
+        font-weight: 600;
+        src: url("assets/AnthropicSansDisplay-Semibold-Static.otf") format("opentype");
+      }
+      @font-face {
+        font-family: "Anthropic Serif Display";
+        font-weight: 300;
+        src: url("assets/AnthropicSerifDisplay-Light-Static.otf") format("opentype");
+      }
+
+      :root {
+        color-scheme: light dark;
+        --terracotta: #d97757;
+        --ivory: #faf9f5;
+        --ink: rgb(14, 14, 14);
+        --page: var(--terracotta);
+        --text: var(--ink);
+        --card: var(--ivory);
+        --card-text: var(--ink);
+        --thumb: var(--terracotta);
+        --thumb-text: var(--ink);
+        --radius: 8px;
+        --font-sans: "Anthropic Sans Display", Arial, Helvetica, sans-serif;
+        --font-serif: "Anthropic Serif Display", Georgia, serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: #1f1e1d;
+          --text: var(--ivory);
+          --card: #30302e;
+          --card-text: var(--ivory);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 16px;
+      }
+
+      body {
+        margin: 0;
+        padding: 3em 2em 4em;
+        background: var(--page);
+        color: var(--text);
+        font-family: var(--font-serif);
+        font-weight: 300;
+        font-size: 1em;
+        line-height: 1.4;
+      }
+
+      header,
+      main,
+      footer {
+        max-width: 72em;
+        margin: 0 auto;
+      }
+
+      .kicker {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 1em;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0.1em 0 0.8em;
+        font-weight: 300;
+        font-size: 3.6em;
+        line-height: 1.05;
+      }
+
+      .decks {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(19em, 1fr));
+        gap: 1.5em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .deck a {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+        background: var(--card);
+        color: var(--card-text);
+        border-radius: var(--radius);
+        text-decoration: none;
+        box-shadow: 0 2px 10px rgba(14, 14, 14, 0.22);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .deck a:hover,
+      .deck a:focus-visible {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(14, 14, 14, 0.3);
+        outline: none;
+      }
+
+      .thumb {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        padding: 1em;
+        background: var(--thumb);
+        color: var(--thumb-text);
+        border-bottom: 1px solid rgba(14, 14, 14, 0.12);
+        font-size: 1.8em;
+        line-height: 1.1;
+        text-align: center;
+      }
+
+      img.thumb {
+        padding: 0;
+        object-fit: cover;
+      }
+
+      .info {
+        padding: 1em 1.2em 1.2em;
+      }
+
+      .date {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 1em;
+        letter-spacing: 0.08em;
+      }
+
+      h2 {
+        margin: 0.25em 0 0.2em;
+        font-weight: 300;
+        font-size: 1.7em;
+        line-height: 1.1;
+      }
+
+      .place {
+        margin: 0;
+        font-size: 1.1em;
+      }
+
+      footer {
+        margin-top: 3em;
+      }
+
+      footer p {
+        margin: 0;
+        font-size: 1em;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="kicker">Claude Community</p>
+      <h1>Meetup decks</h1>
+    </header>
+    <main>
+      <ul class="decks">
+        <li class="deck">
+          <a href="2026-12-09/">
+            <div class="thumb">Year in Review</div>
+            <div class="info">
+              <p class="date">2026-12-09</p>
+              <h2>Year in Review</h2>
+              <p class="place">The Social Hub Amsterdam City, Amsterdam</p>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-11-19/">
+            <img class="thumb" src="2026-11-19-slide.png" alt="" loading="lazy" />
+            <div class="info">
+              <p class="date">2026-11-19</p>
+              <h2>Community Talks · 3rd Eindhoven</h2>
+              <p class="place">Pipple, Eindhoven</p>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-10-29/">
+            <img class="thumb" src="2026-10-29-slide.png" alt="" loading="lazy" />
+            <div class="info">
+              <p class="date">2026-10-29</p>
+              <h2>Claude Community Meetup #5</h2>
+              <p class="place">Amsterdam</p>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-10-09/">
+            <div class="thumb">The Hidden AI Vanguards</div>
+            <div class="info">
+              <p class="date">2026-10-09</p>
+              <h2>The Hidden AI Vanguards</h2>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-09-10/">
+            <img class="thumb" src="2026-09-10-slide.png" alt="" loading="lazy" />
+            <div class="info">
+              <p class="date">2026-09-10</p>
+              <h2>Claude 4 Starters · 2nd Eindhoven</h2>
+              <p class="place">Pipple, Eindhoven</p>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-06-18/">
+            <img class="thumb" src="2026-06-18-slide.png" alt="" loading="lazy" />
+            <div class="info">
+              <p class="date">2026-06-18</p>
+              <h2>Community Talks · 4th Amsterdam</h2>
+              <p class="place">Amsterdam</p>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-05-20/">
+            <img class="thumb" src="2026-05-20-slide.png" alt="" loading="lazy" />
+            <div class="info">
+              <p class="date">2026-05-20</p>
+              <h2>Community Talks</h2>
+              <p class="place">Eindhoven</p>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-05-06/">
+            <img class="thumb" src="2026-05-06-slide.png" alt="" loading="lazy" />
+            <div class="info">
+              <p class="date">2026-05-06</p>
+              <h2>Claude for Everyone</h2>
+              <p class="place">BetterBe, Enschede</p>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-04-03/">
+            <img class="thumb" src="2026-04-03-slide.png" alt="" loading="lazy" />
+            <div class="info">
+              <p class="date">2026-04-03</p>
+              <h2>Skills, Agents &amp; Channels</h2>
+              <p class="place">Amsterdam</p>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-03-27/">
+            <img class="thumb" src="2026-03-27-slide.png" alt="" loading="lazy" />
+            <div class="info">
+              <p class="date">2026-03-27</p>
+              <h2>Code /w Claude</h2>
+              <p class="place">NP3, Groningen</p>
+            </div>
+          </a>
+        </li>
+        <li class="deck">
+          <a href="2026-02-19/">
+            <img class="thumb" src="2026-02-19-slide.png" alt="" loading="lazy" />
+            <div class="info">
+              <p class="date">2026-02-19</p>
+              <h2>Claude Code 1 Year Old!</h2>
+              <p class="place">The Social Hub City, Amsterdam</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p>&copy; 2026 Vincent Bruijn</p>
+    </footer>
+  </body>
+</html>

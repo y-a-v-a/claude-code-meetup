@@ -94,7 +94,7 @@ Fixed running order:
 | `takeaway(s)` | 3 numbered items in an `<ol>` |
 | `<!-- ===== SLIDES END ===== -->` | marker comment |
 | `call-for-speakers` | community nights: LinkedIn QR + "Reach out" link |
-| `thanks` | closing slide with **two QR codes** (section 8) |
+| `thanks` | closing slide with **one QR code**, the GitHub repo (section 8) |
 
 The talk background color is set in JS on `section.talk`, and a `slidechanged`
 listener toggles `.in-talk` on `.reveal` so controls and progress bar follow the
@@ -122,6 +122,13 @@ Reveal.on("slidechanged", (e) => syncTalkChrome(e.currentSlide));
 - First slide of a chapter carries a `.mono` kicker with chapter number and
   short label: `<p class="mono">3 · spot them</p>`. Follow-up slides in the
   chapter omit it.
+- Plain, clear headings and bullets. No marketing lingo or fashionable
+  business words ("moat" and the like); the audience is Dutch and prefers it
+  clear and simple.
+- When the room is mixed, serve both audiences: close a chapter with two
+  `.takes > .take` cards labelled "Technical" and "Non-technical" (see
+  2026-12-09), or tag a whole slide with a `.mono` kicker "technical" /
+  "non-technical". Do not invent a take the notes do not support.
 - Short headings phrased as a claim or a question ("Heavy use is not always
   good use", "Who might be the hidden AI vanguard?").
 - 3 to 5 bullets, each one line, max one nesting level. Nested bullets are
@@ -153,33 +160,45 @@ The decks evolved from image-first (2026-02-19: screenshot after screenshot,
 - **When text and image share a slide**, the text stays short (heading plus
   a tagline or 1 to 2 lines) and the image shrinks: 40 to 58vh. The ambassador
   image is 45vh; QR codes are 26 to 28vh.
+- **Size images in `px`, not `vh`** (from 2026-12-09 on). The slide is a
+  fixed 1280x720 canvas that Reveal scales; `vh` follows the browser window
+  instead, so in a window that is not 16:9 the image grows and pushes captions
+  off the slide. Convert with `px = vh * 7.2` (72vh is 518px). Check a new
+  image slide in a non-16:9 window too, not only at 1280x720.
 - **Before/after comparisons**: `.compare` flex row, both images `44vh`,
   `max-width: 48%`.
 - Every `<img>` has a descriptive `alt`; decorative ones (`spark`, `globe`)
   use `alt=""`.
-- When a screenshot is still missing, park a dashed `.shot` placeholder or
-  an HTML comment (`<!-- IMAGE 2 -->`) rather than leaving a gap; resolve or
-  remove them before presenting.
+- When a screenshot is still missing, park a dashed placeholder (`.spot` in
+  2026-12-09, `.shot` in older decks) that says what to capture and why, with
+  an HTML `TODO` comment holding the `<img>` to swap in. Only leave a spot
+  where an image really carries the point; resolve or remove them before
+  presenting.
+- Before leaving a spot open, check earlier decks in this repo for an image
+  that fits (Vana, Twain, grill-me screenshots) and copy it into the new
+  deck's `assets/`.
 - In the latest deck, raster images are nearly gone from the talk itself:
   doodles carry the visual weight (section 9), screenshots are reserved for
   proof (real tools, real output).
 
-## 8. Closing slide: two QR codes
+- **Corner radius**: 8px is the default. Define `--radius: 8px` in `:root` and
+  use `border-radius: var(--radius)` for cards, images, quotes and code blocks.
+  Only true shapes keep their own value (pill buttons `999px`, round portraits
+  `50%`).
+- **Animated SVG as `<img>`**: an SVG with its own CSS animation starts
+  playing when the image loads, not when the slide appears. Give such images
+  `class="wave-svg"`; the `slidechanged` handler reloads them (cache-busting
+  query) so the animation replays on every visit (see 2026-12-09).
+
+## 8. Closing slide: one QR code
 
 ```html
 <section id="thanks">
   <h2>Thanks</h2>
-  <div class="two-col" style="justify-content: center">
-    <div class="strategy-card" style="font-size: 0.7em; text-align: center">
-      <p class="b">repo</p>
-      <img src="assets/github_y-a-v-a_repo.png" alt="GitHub QR — y-a-v-a" style="max-height: 26vh; max-width: 100%" />
-      <p class="small">github.com/y-a-v-a</p>
-    </div>
-    <div class="strategy-card" style="font-size: 0.7em; text-align: center">
-      <p class="b">site</p>
-      <img src="assets/www_vincentbruijn_nl.png" alt="vincentbruijn.nl QR" style="max-height: 26vh; max-width: 100%" />
-      <p class="small">vincentbruijn.nl</p>
-    </div>
+  <div class="strategy-card" style="font-size: 0.7em; text-align: center; display: inline-block; padding: 24px 40px">
+    <p class="b">repo</p>
+    <img src="assets/github_y-a-v-a_repo.png" alt="GitHub QR — y-a-v-a" style="max-height: 26vh; max-width: 100%" />
+    <p class="small">github.com/y-a-v-a</p>
   </div>
   <p class="small" style="margin-top: 20px">
     <span class="b">Vincent Bruijn</span> · Claude Community Ambassador
@@ -187,9 +206,11 @@ The decks evolved from image-first (2026-02-19: screenshot after screenshot,
 </section>
 ```
 
-Always exactly two cards (repo + site), each: label, QR (26vh), the plain URL
-in `.small`. The LinkedIn QR belongs on `call-for-speakers`, not here. Copy the
-QR PNGs into the new deck's `assets/`.
+Exactly one card: the GitHub repo QR, with label, QR (26vh) and the plain URL
+in `.small`. Do not add the vincentbruijn.nl QR: two codes side by side
+confused the audience at earlier meetups (decks up to 2026-11-19 still have
+both). The LinkedIn QR belongs on `call-for-speakers`, not here. Copy the
+QR PNG into the new deck's `assets/`.
 
 ## 9. From emoji to SVG doodles
 
@@ -220,6 +241,10 @@ emoji (`🙏 Thanks` became `Thanks`). Visual accents are hand-drawn SVG
   (animated `stroke-dashoffset`, fill fades in at the end); the rest get
   `.fade`. `--i` (index, overridable with `data-i`) staggers them by 0.05s.
   Animations only run on `section.present`, so they replay on every visit.
+- A doodle nested inside a layout wrapper (`.split > .side`) is not a direct
+  child of its section. Use `section.present:not(.stack) .doodle .draw` as
+  the animation selector (2026-12-09), so doodles in vertical stacks do not
+  run while their slide is off screen.
 - Extra one-off motions: `.typing` dots (staggered with `--d`), `.sweep`
   (radar), `.ping`, `.hop` + `.hop-shadow`.
 - Wrap all animation rules in
@@ -236,13 +261,18 @@ bullets; the original prose goes verbatim into `<aside class="notes">` on the
 matching slide (as in 2026-09-10), so the speaker view (`S`) holds the story
 the bullets only hint at. Keep wording consistent between notes and slides.
 
+When asked to be critical of the content, write the criticism into the notes
+file under the heading it concerns, each line prefixed with
+`remark from claude:`. Do not pad thin topics with invented content on the
+slides; say in the remark what is missing.
+
 ## 11. Before presenting: checklist
 
 - [ ] Every slide has a unique, semantic `id`
 - [ ] No `class="fragment"`, no emoji in the talk
 - [ ] No leftover `TODO`, `IMAGE n` placeholders, `.shot` boxes or empty `<li>`
 - [ ] Every `<img>` has `alt`; screenshots compressed (aim < 500 KB each)
-- [ ] `thanks` has exactly two QR codes; QR files present in `assets/`
+- [ ] `thanks` has exactly one QR code (GitHub repo); QR file present in `assets/`
 - [ ] No `.otf` / `.woff2` / `.ttf` staged; deck `.gitignore` present
 - [ ] Spell-check bullets (typos slip into nested quotes easily)
 - [ ] Run `./capture-slides.sh YYYY-MM-DD` and flip through the PNGs for overflow
