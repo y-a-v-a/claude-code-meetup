@@ -10,7 +10,7 @@ Slides for Claude Code meetups
 
 [![2026-12-14 slide](2026-12-14-slide.png)](2026-12-14/index.html)
 
-Presented at TAG Amsterdam as the closing talk of "Amsterdam | Claude Meetup for Startups", hosted by Swatantra Sohni, Miguel Castillo and Tijs Nieuwboer. A short talk on the Claude Community Ambassadorship: how I became the first ambassador for Amsterdam, eleven meetups in four cities, the worldwide ambassador community, how I balance a stage, planning meetups with an agent, and the seven Amsterdam ambassadors of today.
+Presented at TAG Amsterdam as the closing talk of "Amsterdam | Claude Meetup for Startups", hosted by Swatantra Sohni, Miguel Castillo and Tijs Nieuwboer. A short talk on the Claude Community Ambassadorship: how I became the first ambassador for Amsterdam, eleven meetups in four cities, the worldwide ambassador community, how I balance a stage, planning meetups with an agent, the seven Amsterdam ambassadors of today, and one tip at the end: booking a photographer.
 
 ### [2026-11-19 — Community Talks · 3rd Eindhoven](2026-11-19/index.html)
 

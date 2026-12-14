@@ -30,4 +30,5 @@ The seven names above fill the seven slots on slide 6.
 6. **Amsterdam today** (`amsterdam-ambassadors`). From one ambassador to seven. Looking
    forward to co-organising and co-hosting the coming meetups together.
 7. **See you next time** (`see-you`). Follow luma.com/claudecommunity, the LinkedIn page
-   "Claude Community Amsterdam" (linkedin.com/company/146675599) and claudecommunity.nl. Thank you for listening.
+   "Claude Community Amsterdam" (linkedin.com/company/146675599) and claudecommunity.nl. One tip at the end: booking a photographer is
+   worth it (photos by Anisa Xhomaqi and Kerron Riley). Thank you for listening.
