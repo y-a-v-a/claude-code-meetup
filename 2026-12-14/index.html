@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>A year as Claude Community Ambassador · Vincent Bruijn · 2026-12-14</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css"
+      id="theme"
+    />
+    <style>
+      /* Anthropic fonts live in the ignored root assets/ folder and never enter git. */
+      @font-face {
+        font-family: "Anthropic Sans Display";
+        font-weight: 600;
+        src: url("../assets/AnthropicSansDisplay-Semibold-Static.otf") format("opentype");
+      }
+      @font-face {
+        font-family: "Anthropic Serif Display";
+        font-weight: 300;
+        src: url("../assets/AnthropicSerifDisplay-Light-Static.otf") format("opentype");
+      }
+
+      :root {
+        /* meetup frame: Claude Community */
+        --color-claude-terracotta: #d97757;
+        --color-claude-ivory: #faf9f5;
+        --color-bg: var(--color-claude-terracotta);
+        --color-text: rgb(14, 14, 14);
+        --font-anthropic-sans: "Anthropic Sans Display", Arial, Helvetica, sans-serif;
+        --font-anthropic-serif: "Anthropic Serif Display", Georgia, serif;
+        --font-main: var(--font-anthropic-serif);
+        --r-heading-text-transform: none;
+        --radius: 8px;
+
+        /* talk: palette and motifs of claudecommunity.nl */
+        --paper: #f5f0e6;
+        --surface: #fcf9f3;
+        --tint: #ece5d6;
+        --ink: #1c1a17;
+        --ink-soft: #57524a;
+        --line: #d6ccb8;
+        --clay: #d97757;
+        --clay-text: #a4452a;
+        --delft: #1f3f93;
+        --delft-tint: #dde3f4;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --talk-radius: 4px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html head + body.reveal-viewport {
+        background-color: var(--color-bg) !important;
+      }
+
+      .reveal {
+        font-family: var(--font-main);
+        color: var(--color-text);
+      }
+
+      .reveal .slides section {
+        background: transparent;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3 {
+        color: var(--color-text);
+        font-family: var(--font-main);
+        font-weight: 300;
+      }
+
+      .reveal .controls .controls-arrow:after,
+      .reveal .controls .controls-arrow:before {
+        background-color: rgb(20, 20, 19);
+      }
+
+      .reveal .progress span {
+        background: var(--color-text);
+      }
+
+      .b {
+        font-weight: 600;
+        font-family: var(--font-anthropic-sans);
+      }
+
+      .small {
+        font-size: 0.4em;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      /* ---- welcome ---- */
+
+      .reveal .slides > section.title-layout {
+        height: 100%;
+        padding: 0;
+        text-align: left;
+        color: var(--color-text);
+      }
+
+      .reveal .slides section.title-layout > * {
+        position: absolute;
+        margin: 0;
+      }
+
+      .title-layout .spark {
+        left: 4.93%;
+        top: 9.48%;
+        width: 6.64%;
+        aspect-ratio: 1;
+      }
+
+      .title-layout .globe {
+        left: 65.75%;
+        top: 28.34%;
+        width: 26.94%;
+        aspect-ratio: 1;
+      }
+
+      .title-layout .kicker {
+        left: 5.82%;
+        top: 40.41%;
+        width: 27.97%;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      .reveal .title-layout h1 {
+        left: 5.21%;
+        top: 49.97%;
+        width: 56.11%;
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 89px;
+        line-height: 1.15;
+        color: var(--color-text);
+      }
+
+      .title-layout .date-line {
+        left: 5.82%;
+        top: 85.85%;
+        width: 59.22%;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 25px;
+        line-height: 1.2;
+      }
+
+      /* ---- about me ---- */
+
+      .reveal .slides > section.about {
+        padding-left: 80px;
+        padding-right: 80px;
+      }
+
+      .about-me-body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 64px;
+      }
+
+      .reveal .about-me-body img.speaker-photo {
+        flex: none;
+        width: 300px;
+        height: 300px;
+        margin: 0;
+        border-radius: 50%;
+        box-shadow: 0 0 0 6px var(--color-claude-ivory);
+        object-fit: cover;
+      }
+
+      .about-me-text {
+        text-align: left;
+      }
+
+      .reveal .about-me-text h2 {
+        margin-bottom: 0.4em;
+      }
+
+      .reveal .about-me-text ul {
+        font-size: 0.75em;
+      }
+
+      .reveal .about-me-text li {
+        white-space: nowrap;
+      }
+
+      /* ---- thanks ---- */
+
+      .reveal .slides > section#thanks {
+        padding-left: 160px;
+        padding-right: 160px;
+      }
+
+      .strategy-card {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 24px 10px;
+        margin: 10px;
+        border-radius: var(--radius);
+        font-size: 0.8em;
+      }
+
+      .community-label {
+        position: fixed;
+        left: 2.5vw;
+        bottom: 2.5vw;
+        z-index: 30;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: max(16px, 1.4vw);
+        letter-spacing: 0.08em;
+        color: var(--color-text);
+        pointer-events: none;
+      }
+
+      .reveal.on-first .community-label,
+      .reveal.in-talk .community-label {
+        display: none;
+      }
+
+      /* ================= the talk: claudecommunity.nl look ================= */
+      /* Warm paper, clay and Delft blue; mono labels, double borders, hard
+         offset shadows, and cross-stitch x's as the small recurring accent.   */
+
+      .reveal .slides > section.talk,
+      .reveal .slides > section > section.talk,
+      .reveal .slides > section:has(> section.talk) {
+        height: 720px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .talk .page {
+        position: absolute;
+        inset: 0;
+        padding: 52px 72px 48px;
+        color: var(--ink);
+      }
+
+      .reveal .slides section.talk p,
+      .reveal .slides section.talk ul,
+      .reveal .slides section.talk figure {
+        margin: 0;
+      }
+
+      .reveal .slides section.talk img {
+        display: block;
+        margin: 0;
+        max-width: none;
+        max-height: none;
+      }
+
+      .reveal .slides section.talk .kicker {
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--delft);
+        line-height: 1.2;
+      }
+
+      .talk .kicker .stitch {
+        color: var(--clay-text);
+        letter-spacing: 0.02em;
+        margin-right: 0.6em;
+      }
+
+      .reveal .slides section.talk h2 {
+        margin: 14px 0 0;
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 62px;
+        line-height: 1.04;
+        letter-spacing: -0.012em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .reveal .slides section.talk h2 em {
+        font-style: italic;
+        color: var(--clay-text);
+      }
+
+      .reveal .slides section.talk .lead {
+        margin-top: 18px;
+        font-size: 27px;
+        line-height: 1.3;
+        color: var(--ink-soft);
+        text-wrap: pretty;
+      }
+
+      .talk .label {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      /* photo in a hard-shadow frame */
+      .talk .frame {
+        position: relative;
+        background: var(--surface);
+        border: 1.5px solid var(--ink);
+        border-radius: var(--talk-radius);
+        box-shadow: 6px 6px 0 var(--ink);
+        overflow: hidden;
+      }
+
+      .reveal .slides section.talk .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .talk .frame figcaption {
+        position: absolute;
+        left: 8px;
+        bottom: 8px;
+        padding: 3px 8px;
+        background: var(--surface);
+        border: 1px solid var(--ink);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.35;
+        color: var(--ink);
+      }
+
+      .talk .frame figcaption.top {
+        top: 8px;
+        bottom: auto;
+      }
+
+      .talk .card {
+        background: var(--surface);
+        border: 3px double var(--ink);
+        border-radius: var(--talk-radius);
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+
+      /* 1 — first ambassador */
+
+      #first-ambassador .text {
+        width: 590px;
+      }
+
+      .reveal .slides section.talk ul.dates {
+        display: block;
+        margin: 34px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .talk ul.dates li {
+        display: flex;
+        gap: 22px;
+        align-items: baseline;
+        margin: 0;
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+        font-size: 25px;
+        line-height: 1.25;
+      }
+
+      .talk ul.dates li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .talk ul.dates span {
+        flex: none;
+        width: 112px;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--clay-text);
+      }
+
+      #first-ambassador .frame.main {
+        position: absolute;
+        right: 78px;
+        top: 104px;
+        width: 440px;
+        height: 520px;
+        transform: rotate(1.4deg);
+      }
+
+      #first-ambassador .frame.inset {
+        position: absolute;
+        right: 356px;
+        top: 34px;
+        width: 250px;
+        height: 167px;
+        transform: rotate(-3deg);
+      }
+
+      /* 2 — one year */
+
+      .reveal .slides section.talk .evolved {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 28px;
+        font-size: 22px;
+        color: var(--ink-soft);
+      }
+
+      .talk .evolved b {
+        padding: 4px 12px;
+        background: var(--surface);
+        border: 1.5px solid var(--ink);
+        border-radius: var(--talk-radius);
+        box-shadow: 3px 3px 0 var(--ink);
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 18px;
+        color: var(--ink);
+      }
+
+      .talk .evolved b.now {
+        background: var(--clay);
+      }
+
+      .talk .tickets {
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+        margin-top: 30px;
+      }
+
+      .talk .ticket {
+        flex: 1;
+        padding: 7px 4px 8px;
+        border: 1.5px solid var(--ink);
+        border-radius: var(--talk-radius);
+        background: var(--clay);
+        text-align: center;
+        line-height: 1.2;
+      }
+
+      .talk .ticket .when {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .talk .ticket .city {
+        display: block;
+        margin-top: 2px;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .talk .ticket.away {
+        padding: 4px 4px 5px;
+        background: transparent;
+        border-style: dashed;
+        color: var(--ink-soft);
+      }
+
+      .talk .ticket.away .city {
+        font-size: 13px;
+      }
+
+      .talk .strip {
+        display: flex;
+        gap: 22px;
+        margin-top: 34px;
+      }
+
+      .talk .strip .frame {
+        flex: 1;
+        height: 292px;
+      }
+
+      .talk .strip .frame:nth-child(1) {
+        transform: rotate(-1deg);
+      }
+
+      .talk .strip .frame:nth-child(3) {
+        transform: rotate(1deg);
+      }
+
+      /* 3 — worldwide */
+
+      #worldwide .text {
+        width: 520px;
+      }
+
+      .reveal .slides section.talk .huge {
+        margin-top: 2px;
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 200px;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: var(--clay-text);
+      }
+
+      .reveal .slides section.talk h2.after-huge {
+        margin-top: 0;
+        font-size: 46px;
+      }
+
+      .talk .regions {
+        display: flex;
+        height: 22px;
+        margin-top: 22px;
+        border: 1.5px solid var(--ink);
+        border-radius: var(--talk-radius);
+        overflow: hidden;
+      }
+
+      .talk .regions i {
+        display: block;
+        border-right: 1.5px solid var(--ink);
+      }
+
+      .talk .regions i:last-child {
+        border-right: 0;
+      }
+
+      .reveal .slides section.talk .regions-key {
+        margin-top: 8px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+
+      .talk .regions-key b {
+        color: var(--ink);
+      }
+
+      .talk .kind {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .talk .kind span {
+        padding: 8px 14px;
+        background: var(--surface);
+        border: 1.5px solid var(--ink);
+        border-radius: var(--talk-radius);
+        box-shadow: 3px 3px 0 var(--ink);
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 17px;
+        white-space: nowrap;
+      }
+
+      #worldwide .frame {
+        position: absolute;
+        right: 64px;
+        top: 150px;
+        width: 580px;
+        height: 318px;
+        transform: rotate(1.2deg);
+      }
+
+      #worldwide .quote {
+        position: absolute;
+        right: 84px;
+        top: 510px;
+        width: 540px;
+        font-size: 30px;
+        line-height: 1.2;
+        text-align: right;
+        color: var(--ink);
+      }
+
+      /* 4 — balanced stage */
+
+      #balanced-stage .text {
+        width: 540px;
+      }
+
+      .talk .balances {
+        margin-top: 26px;
+      }
+
+      .talk .balance {
+        display: grid;
+        grid-template-columns: 1fr 44px 1fr;
+        align-items: start;
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .talk .balance:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .talk .balance .side {
+        font-size: 27px;
+        line-height: 1.15;
+      }
+
+      .talk .balance .side.r {
+        text-align: right;
+      }
+
+      .talk .balance .mid {
+        padding-top: 4px;
+        font-family: var(--font-mono);
+        font-size: 20px;
+        text-align: center;
+        color: var(--clay-text);
+      }
+
+      .talk .balance .who {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--font-anthropic-sans);
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 1.4;
+        color: var(--ink-soft);
+      }
+
+      #balanced-stage .frame.lili {
+        position: absolute;
+        left: 660px;
+        top: 58px;
+        width: 262px;
+        height: 420px;
+        transform: rotate(-1.6deg);
+      }
+
+      #balanced-stage .frame.lotte {
+        position: absolute;
+        left: 950px;
+        top: 76px;
+        width: 262px;
+        height: 290px;
+        transform: rotate(1.4deg);
+      }
+
+      #balanced-stage .frame.panel {
+        position: absolute;
+        left: 800px;
+        top: 420px;
+        width: 420px;
+        height: 250px;
+        transform: rotate(0.8deg);
+      }
+
+      /* 5 — planning agent */
+
+      #hylon-symposium .text {
+        width: 400px;
+      }
+
+      .reveal .slides section.talk ul.plain {
+        display: block;
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 24px;
+        line-height: 1.3;
+      }
+
+      .talk ul.plain li {
+        margin: 0;
+        padding: 11px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .reveal .slides section.talk code {
+        font-family: var(--font-mono);
+        font-size: 0.82em;
+        padding: 1px 6px;
+        background: var(--delft-tint);
+        border-radius: 3px;
+        color: var(--delft);
+      }
+
+      .talk .stamp {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 18px 14px;
+        transform: rotate(-2deg);
+        font-size: 28px;
+        line-height: 1.1;
+      }
+
+      .talk .stamp b {
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 54px;
+        color: var(--clay-text);
+      }
+
+      #hylon-symposium .frame {
+        position: absolute;
+        right: 60px;
+        top: 112px;
+        width: 720px;
+        height: 466px;
+        transform: rotate(0.6deg);
+      }
+
+      .reveal .slides section.talk #hylon-symposium .frame img,
+      #hylon-symposium .frame img {
+        object-position: top left;
+      }
+
+      #hylon-symposium .caption {
+        position: absolute;
+        right: 64px;
+        top: 606px;
+        width: 720px;
+        text-align: right;
+      }
+
+      /* 6 — Amsterdam ambassadors */
+
+      .talk .seven {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 34px;
+      }
+
+      .talk .slot {
+        width: 146px;
+        text-align: center;
+      }
+
+      .talk .slot .face {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 128px;
+        height: 128px;
+        margin: 0 auto;
+        border: 1.5px solid var(--ink);
+        border-radius: 50%;
+        box-shadow: 5px 5px 0 var(--ink);
+        background: var(--tint);
+        overflow: hidden;
+        font-family: var(--font-anthropic-serif);
+        font-weight: 300;
+        font-size: 46px;
+        color: var(--ink-soft);
+      }
+
+      .talk .slot:nth-child(3n + 2) .face {
+        background: var(--delft-tint);
+      }
+
+      .talk .slot:nth-child(3n + 3) .face {
+        background: #f3d9cd;
+      }
+
+      .reveal .slides section.talk .slot .face img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .reveal .slides section.talk .slot .name {
+        margin-top: 16px;
+        font-size: 23px;
+        line-height: 1.1;
+      }
+
+      .reveal .slides section.talk .slot .note {
+        margin-top: 6px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--clay-text);
+      }
+
+      #amsterdam-ambassadors .band {
+        position: absolute;
+        left: 72px;
+        right: 72px;
+        bottom: 44px;
+        height: 150px;
+      }
+
+      #amsterdam-ambassadors .band img {
+        object-position: 50% 42%;
+      }
+
+      /* 7 — see you */
+
+      #see-you .card {
+        position: absolute;
+        left: 64px;
+        top: 50px;
+        width: 600px;
+        padding: 34px 40px 36px;
+      }
+
+      .talk .follow {
+        margin-top: 24px;
+      }
+
+      .talk .follow a {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        font-size: 24px;
+        line-height: 1.2;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .talk .follow .url {
+        text-decoration: underline;
+        text-decoration-color: var(--clay);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+      }
+
+      .talk .follow a:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .talk .follow .label {
+        display: inline-block;
+        flex: none;
+        width: 96px;
+      }
+
+      .reveal .slides section.talk .tip {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        margin-top: 14px;
+        font-size: 20px;
+        line-height: 1.3;
+        color: var(--ink-soft);
+      }
+
+      .talk .tip .label {
+        flex: none;
+        width: 96px;
+      }
+
+      .reveal .slides section.talk .thanks-line {
+        margin-top: 24px;
+        font-size: 34px;
+        line-height: 1.15;
+      }
+
+      .talk .thanks-line em {
+        font-style: italic;
+        color: var(--clay-text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="community-label">CLAUDE COMMUNITY</div>
+      <div class="slides">
+        <!-- WELCOME -->
+        <section id="welcome" class="title-layout" data-background-color="#d97757">
+          <img class="spark" src="assets/ClaudeSpark-Ivory.png" alt="" />
+          <img class="globe" src="assets/Node-Globe.png" alt="" />
+          <p class="kicker">Claude Community</p>
+          <h1>Amsterdam</h1>
+          <p class="date-line">Claude Meetup for Startups<br />Monday 2026-12-14 · TAG Amsterdam</p>
+        </section>
+
+        <!-- ABOUT ME -->
+        <section id="about-me" class="about" data-background-color="#d97757">
+          <div class="about-me-body">
+            <img class="speaker-photo" src="assets/vincent-bruijn-gray.jpg" alt="Vincent Bruijn" />
+            <div class="about-me-text">
+              <h2>Vincent Bruijn</h2>
+              <ul>
+                <li>Educated as Visual Artist</li>
+                <li>Self taught software developer / engineer</li>
+                <li>Tech Manager at <span class="b">G-STAR</span></li>
+                <li>Digital Artist</li>
+                <li>Claude enthusiast since Nov 2024</li>
+                <li>Claude Community Ambassador since Feb 2026</li>
+                <li style="font-size: 0.7em">
+                  Graphic novels, museums, philosophy, literature, language
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ TALK START ============================ -->
+
+        <!-- 1 — how I got here: the first ambassador for Amsterdam -->
+        <section id="first-ambassador" class="talk" data-background-color="#f5f0e6">
+          <div class="page">
+            <div class="text">
+              <p class="kicker"><span class="stitch">×××</span>1 · how I got here</p>
+              <h2>Amsterdam's <em>first</em> Claude Community Ambassador</h2>
+              <ul class="dates">
+                <li><span>Nov 2024</span>Hooked on Claude</li>
+                <li><span>Dec 2025</span>My first Claude Code meetup in Amsterdam. Fifty people came.</li>
+                <li><span>Feb 2026</span>Ambassador programme starts. I am in.</li>
+              </ul>
+            </div>
+            <figure class="frame main">
+              <img src="assets/ams-oct-vincent-hosting.jpg" alt="Vincent Bruijn with a microphone, hosting the fifth Amsterdam meetup" style="object-position: 46% 50%" />
+              <figcaption>Amsterdam #5 · Oct 2026</figcaption>
+            </figure>
+            <figure class="frame inset">
+              <img src="assets/ams-dec-2025-first-meetup.jpg" alt="The audience at the first Claude Code meetup in Amsterdam watching a video call with Anthropic on the big screen" />
+              <figcaption>First meetup · Dec 2025</figcaption>
+            </figure>
+          </div>
+          <aside class="notes">
+            I was the first Claude Community Ambassador for Amsterdam. I have been
+            using Claude since November 2024. In December 2025 I organised my first
+            Claude Code meetup in Amsterdam, before there was an ambassador
+            programme: 85 people signed up and 50 came. It started with a form I
+            found by accident in October 2025; weeks later Anthropic called and
+            asked for a meetup within three weeks. The ambassadorship exists
+            since February 2026, and I have been part of it from that moment.
+          </aside>
+        </section>
+
+        <!-- 2 — how it evolved over the past year -->
+        <section id="one-year" class="talk" data-background-color="#f5f0e6">
+          <div class="page">
+            <p class="kicker"><span class="stitch">×××</span>2 · one year on</p>
+            <h2><em>Eleven</em> meetups, four cities</h2>
+            <p class="evolved">
+              <b>Claude Code Meetup</b> → <b>Claude for Developers</b> → <b class="now">Claude for Everyone</b>
+              from developers only to the whole room
+            </p>
+            <div class="tickets">
+              <div class="ticket"><span class="when">Dec 2025</span><span class="city">Amsterdam</span></div>
+              <div class="ticket"><span class="when">19 Feb</span><span class="city">Amsterdam</span></div>
+              <div class="ticket away"><span class="when">27 Mar</span><span class="city">Groningen</span></div>
+              <div class="ticket"><span class="when">3 Apr</span><span class="city">Amsterdam</span></div>
+              <div class="ticket away"><span class="when">6 May</span><span class="city">Enschede</span></div>
+              <div class="ticket away"><span class="when">20 May</span><span class="city">Eindhoven</span></div>
+              <div class="ticket"><span class="when">18 Jun</span><span class="city">Amsterdam</span></div>
+              <div class="ticket away"><span class="when">10 Sep</span><span class="city">Eindhoven</span></div>
+              <div class="ticket"><span class="when">29 Oct</span><span class="city">Amsterdam</span></div>
+              <div class="ticket away"><span class="when">19 Nov</span><span class="city">Eindhoven</span></div>
+              <div class="ticket"><span class="when">9 Dec</span><span class="city">Amsterdam</span></div>
+            </div>
+            <div class="strip">
+              <figure class="frame">
+                <img src="assets/ams-feb-room.jpg" alt="A full room with coral walls at the second Amsterdam meetup, a speaker next to the screen" />
+                <figcaption>Amsterdam #2 · Feb</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/ehv-nov-selfie.jpg" alt="Vincent Bruijn taking a selfie with a microphone in front of a full tribune in Eindhoven" style="object-position: 12% 50%" />
+                <figcaption>Eindhoven #3 · Nov</figcaption>
+              </figure>
+              <figure class="frame">
+                <img src="assets/ams-dec-applause.jpg" alt="The audience applauding on the tribune" />
+                <figcaption>Year in Review · 9 Dec</figcaption>
+              </figure>
+            </div>
+          </div>
+          <aside class="notes">
+            How it evolved over the past year. Eleven meetups since December 2025: six in Amsterdam, three in Eindhoven, one in Groningen and one in Enschede. Only briefly on the other cities: I helped start them,
+            Amsterdam is home. It started as a Claude Code meetup for developers.
+            During the year it opened up: founders, product managers, operators,
+            and in Enschede "Claude for Everyone". Last Wednesday's Year in
+            Review had 76 people in the room.
+          </aside>
+        </section>
+
+        <!-- 3 — the worldwide ambassador community -->
+        <section id="worldwide" class="talk" data-background-color="#f5f0e6">
+          <div class="page">
+            <div class="text">
+              <p class="kicker"><span class="stitch">×××</span>3 · worldwide</p>
+              <p class="huge">241</p>
+              <h2 class="after-huge">ambassadors, and a very <em>kind</em> community</h2>
+              <div class="regions" aria-hidden="true">
+                <i style="flex: 89; background: var(--clay)"></i>
+                <i style="flex: 70; background: var(--delft)"></i>
+                <i style="flex: 58; background: var(--ink)"></i>
+                <i style="flex: 15; background: var(--line)"></i>
+                <i style="flex: 9; background: var(--surface)"></i>
+              </div>
+              <p class="regions-key">
+                <b>89</b> Europe · <b>70</b> North America · <b>58</b> Asia Pacific ·
+                <b>15</b> Africa &amp; Middle East · <b>9</b> South America
+              </p>
+              <div class="kind">
+                <span>We meet</span>
+                <span>We share what we learn</span>
+                <span>We work together</span>
+              </div>
+            </div>
+            <figure class="frame">
+              <img src="assets/ambassadors-weekly-call.jpg" alt="A video call full of Claude Community Ambassadors from around the world" style="object-position: left center" />
+              <figcaption>Ambassadors weekly call</figcaption>
+            </figure>
+            <p class="quote">33 countries, 67 cities.<br />Ask a question, and somebody answers.</p>
+          </div>
+          <aside class="notes">
+            Worldwide there are around 241 ambassadors today, in 33 countries and
+            67 cities. It is a very kind community. A lot of ambassadors meet each
+            other, online in the weekly call and in person at each other's meetups.
+            We share knowledge: what works for a meetup, what does not. And we work
+            together.
+          </aside>
+        </section>
+
+        <!-- 4 — how I programme a night -->
+        <section id="balanced-stage" class="talk" data-background-color="#f5f0e6">
+          <div class="page">
+            <div class="text">
+              <p class="kicker"><span class="stitch">×××</span>4 · how I plan a night</p>
+              <h2>A <em>balanced</em> stage</h2>
+              <div class="balances">
+                <div class="balance">
+                  <div class="side">Information</div>
+                  <div class="mid">×</div>
+                  <div class="side r">Inspiration</div>
+                </div>
+                <div class="balance">
+                  <div class="side">Women on stage</div>
+                  <div class="mid">×</div>
+                  <div class="side r">Men on stage</div>
+                </div>
+                <div class="balance">
+                  <div class="side">
+                    First talk ever
+                    <span class="who">Lili Telek<br />Alisha Hidayat</span>
+                  </div>
+                  <div class="mid">×</div>
+                  <div class="side r">
+                    Experienced speakers
+                    <span class="who">Ruud van Elk (PSV)<br />Bauke Brenninkmeijer<br />Marrallisa Kreijkes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figure class="frame lili">
+              <img src="assets/ams-dec-lili-telek.jpg" alt="Lili Telek speaking into a microphone in front of her title slide, Working with Claude" style="object-position: 22% 50%" />
+              <figcaption class="top">Lili Telek · first talk</figcaption>
+            </figure>
+            <figure class="frame lotte">
+              <img src="assets/ehv-nov-alisha-hidayat.jpg" alt="Alisha Hidayat presenting with a microphone in front of a packed tribune at the third Eindhoven meetup" style="object-position: 96% 50%" />
+              <figcaption>Alisha Hidayat · first talk</figcaption>
+            </figure>
+            <figure class="frame panel">
+              <img src="assets/ams-dec-panel.jpg" alt="Three panelists seated on stage in front of the projection screen" style="object-position: 50% 70%" />
+              <figcaption>Panel · Marrallisa, Evgeny, Bauke</figcaption>
+            </figure>
+          </div>
+          <aside class="notes">
+            I like to organise meetups, and I like balance. Information and
+            inspiration in one evening. A balanced stage: I always do my best to
+            have women on stage too. And a balance between experienced presenters
+            and people who just started. Lili Telek and Alisha Hidayat recently
+            gave their first talk ever in front of an audience. Next to them I
+            have experienced speakers like Ruud van Elk from football club PSV,
+            Bauke Brenninkmeijer and Marrallisa Kreijkes.
+          </aside>
+        </section>
+
+        <!-- 5 — planning with an agent -->
+        <section id="hylon-symposium" class="talk" data-background-color="#f5f0e6">
+          <div class="page">
+            <div class="text">
+              <p class="kicker"><span class="stitch">×××</span>5 · behind the scenes</p>
+              <h2>Of course Claude <em>plans</em> along</h2>
+              <ul class="plain">
+                <li><code>hylon-symposium</code> is my planning agent</li>
+                <li>It tracks venues, speakers and deadlines, and drafts my messages</li>
+              </ul>
+              <p class="stamp card"><b>6</b> Amsterdam meetups<br />planned for 2027</p>
+            </div>
+            <figure class="frame">
+              <img src="assets/hylon-symposium.png" alt="The hylon symposium dashboard: cards for the planned meetups of 2027, a list of overdue tasks and a chat with Claude" />
+            </figure>
+            <p class="caption label">hylon symposium · what needs you now</p>
+          </div>
+          <aside class="notes">
+            Of course I use AI to plan my meetups. I have an agent called
+            hylon-symposium. It keeps track of venues, speakers, checklists and
+            deadlines, and it drafts the messages I need to send. As you can see I
+            have already planned six Amsterdam meetups for 2027.
+          </aside>
+        </section>
+
+        <!-- 6 — Amsterdam has more ambassadors now -->
+        <section id="amsterdam-ambassadors" class="talk" data-background-color="#f5f0e6">
+          <div class="page">
+            <p class="kicker"><span class="stitch">×××</span>6 · Amsterdam today</p>
+            <h2>From one to <em>seven</em></h2>
+            <!-- Seven reserved slots: one per Amsterdam ambassador, names from NOTES.md. A slot shows a photo when its .face holds an img, otherwise the monogram. -->
+            <div class="seven">
+              <div class="slot">
+                <div class="face"><img src="assets/vincent-bruijn-gray.jpg" alt="Vincent Bruijn" /></div>
+                <p class="name">Vincent<br />Bruijn</p>
+              </div>
+              <div class="slot">
+                <div class="face">JF</div>
+                <p class="name">John<br />Ferguson</p>
+              </div>
+              <div class="slot">
+                <div class="face">SS</div>
+                <p class="name">Swatantra<br />Sohni</p>
+                <p class="note">host tonight</p>
+              </div>
+              <div class="slot">
+                <div class="face">SM</div>
+                <p class="name">Sohan<br />Maheshwar</p>
+              </div>
+              <div class="slot">
+                <div class="face">RM</div>
+                <p class="name">Rogier<br />Muller</p>
+              </div>
+              <div class="slot">
+                <div class="face">RP</div>
+                <p class="name">Roman<br />Pronskiy</p>
+              </div>
+              <div class="slot">
+                <div class="face">KM</div>
+                <p class="name">Karthik<br />Manusha</p>
+              </div>
+            </div>
+            <p class="lead" style="margin-top: 26px">Looking forward to co-organising and co-hosting the next meetups together.</p>
+            <figure class="frame band">
+              <img src="assets/ams-dec-audience.jpg" alt="A full audience on the tribune seats" />
+            </figure>
+          </div>
+          <aside class="notes">
+            In February I was the only one. Now Amsterdam has seven ambassadors:
+            John Ferguson, Swatantra Sohni, Sohan Maheshwar, Rogier Muller, Roman
+            Pronskiy, Karthik Manusha and me. I am looking forward to co-organising
+            and co-hosting the coming meetups with my fellow Amsterdam ambassadors.
+          </aside>
+        </section>
+
+        <!-- 7 — see you at the next one -->
+        <section id="see-you" class="talk" data-background-image="assets/ams-oct-drinks.jpg" data-background-size="cover" data-background-position="center">
+          <div class="page">
+            <div class="card">
+              <p class="kicker"><span class="stitch">×××</span>7 · what's next</p>
+              <h2>Hope to see you at the <em>next</em> meetup</h2>
+              <div class="follow">
+                <a href="https://luma.com/claudecommunity"><span class="label">Events</span><span class="url">luma.com/claudecommunity</span></a>
+                <a href="https://www.linkedin.com/company/146675599/"><span class="label">LinkedIn</span><span class="url">Claude Community Amsterdam</span></a>
+                <a href="https://claudecommunity.nl/"><span class="label">Website</span><span class="url">claudecommunity.nl</span></a>
+              </div>
+              <p class="tip"><span class="label">One tip</span>Booking a photographer is worth it. Photos by Anisa Xhomaqi and Kerron Riley.</p>
+              <p class="thanks-line">Thank you for <em>listening</em>.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            I hope to welcome you at one of the next meetups. To stay up to date:
+            follow the Claude Community calendar on Luma, follow our LinkedIn page,
+            and check claudecommunity.nl. One last tip for anyone organising a
+            meetup: booking a photographer is worth it. The photos in this deck
+            are by Anisa Xhomaqi (Year in Review) and Kerron Riley (Amsterdam #5).
+            Thank you for listening.
+          </aside>
+        </section>
+
+        <!-- ============================ TALK END ============================ -->
+
+        <section id="thanks" data-background-color="#d97757">
+          <h2>Thank you, Amsterdam</h2>
+          <div
+            class="strategy-card"
+            style="font-size: 0.7em; text-align: center; display: inline-block; padding: 24px 40px"
+          >
+            <p class="b">repo</p>
+            <img
+              src="assets/github_y-a-v-a_repo.png"
+              alt="GitHub QR — y-a-v-a"
+              style="height: 187px; width: 187px; image-rendering: pixelated"
+            />
+            <p class="small">github.com/y-a-v-a</p>
+          </div>
+          <p class="small" style="margin-top: 20px">
+            <span class="b">Vincent Bruijn</span> · Claude Community Ambassador
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0,
+        hash: true,
+        transition: "slide",
+        transitionSpeed: "default",
+        plugins: [RevealNotes],
+      });
+
+      const syncTalkChrome = (slide) => {
+        const reveal = document.querySelector(".reveal");
+        reveal.classList.toggle("in-talk", slide.classList.contains("talk"));
+        reveal.classList.toggle("on-first", Reveal.isFirstSlide());
+      };
+      Reveal.on("ready", (e) => syncTalkChrome(e.currentSlide));
+      Reveal.on("slidechanged", (e) => syncTalkChrome(e.currentSlide));
+    </script>
+  </body>
+</html>
